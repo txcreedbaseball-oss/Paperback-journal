@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#f8f0dc">
 <style>
 :root{color-scheme:light;--grain:none;
@@ -42,12 +42,13 @@ h1,h2,p{margin:0;font-weight:400}
 const PAPERS={light:{cream:['Cream','#f8f0dc','#fdf8ec','#2a2420','#6d6250'],white:['White','#ffffff','#f4f3f0','#1c1c1e','#65656a'],linen:['Linen','#f0ebe3','#faf7f2','#2b2825','#67615a'],blush:['Blush','#f9e9e4','#fef6f3','#33211f','#755852'],sage:['Sage','#e5ecde','#f3f7ef','#222a20','#55604d'],sky:['Sky','#e3ecf4','#f3f8fb','#1b2733','#52616e']},
 dark:{charcoal:['Charcoal','#1f1e1d','#2c2a28','#ebe6dc','#aaa398'],black:['Black','#000000','#1b1b1d','#f2f2f2','#9c9ca2'],espresso:['Espresso','#2a1f18','#392c23','#f0e4d4','#b9a692'],midnight:['Midnight','#151c2c','#222b3e','#e4e9f2','#9ca8bc'],forest:['Forest','#17231c','#24322a','#e4ebe2','#9dad9e'],plum:['Plum','#271a26','#372736','#f0e5ee','#b5a2b2']}};
 const OWNER=''; /* a name to print on the cover before one is typed in */
-let look={mode:'light',light:'cream',dark:'charcoal',name:OWNER};
-const lclean=o=>({mode:['light','dark','auto'].includes(o?.mode)?o.mode:'light',light:PAPERS.light[o?.light]?o.light:'cream',dark:PAPERS.dark[o?.dark]?o.dark:'charcoal',name:String(o?.name||OWNER).slice(0,40)});
+let look={mode:'light',light:'cream',dark:'charcoal',name:OWNER,high:true};
+const lclean=o=>({mode:['light','dark','auto'].includes(o?.mode)?o.mode:'light',light:PAPERS.light[o?.light]?o.light:'cream',dark:PAPERS.dark[o?.dark]?o.dark:'charcoal',name:String(o?.name||OWNER).slice(0,40),high:o?.high!==false});
 try{look=lclean(JSON.parse(localStorage.getItem('journal-paper')))}catch{}
 const night=matchMedia('(prefers-color-scheme:dark)');
 const isDark=()=>look.mode==='dark'||look.mode==='auto'&&(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':night.matches);
-function wear(){const d=isDark(),p=PAPERS[d?'dark':'light'][look[d?'dark':'light']],st=document.documentElement.style;
+const installed=()=>!!window.LOCAL&&(navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches);
+function wear(){document.documentElement.classList.toggle('duo',installed()&&matchMedia('(pointer:coarse)').matches);document.documentElement.classList.toggle('high',look.high);const d=isDark(),p=PAPERS[d?'dark':'light'][look[d?'dark':'light']],st=document.documentElement.style;
   ['--paper','--card','--ink','--soft'].forEach((k,i)=>st.setProperty(k,p[i+1]));
   st.setProperty('--rule',d?'rgba(255,245,230,.17)':'rgba(60,45,25,.17)');st.setProperty('--fill',d?'rgba(255,245,230,.1)':'rgba(110,85,50,.12)');
   st.setProperty('--tint',d?'var(--sun)':'var(--c)');st.setProperty('--on',d?'#1c1613':'#fff8ea');st.setProperty('--water',d?'#7fb4cc':'#4d7f97');st.colorScheme=d?'dark':'light';document.querySelector('meta[name=theme-color]').content=p[1];const by=document.getElementById('by');if(by)by.textContent=look.name||'Add your name'}
@@ -189,6 +190,19 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 .foot .care{background:var(--card);border-radius:14px;padding:15px 18px;margin-bottom:30px;font-family:var(--ui)}
 .foot small{display:block;font:400 13px/20px var(--ui);color:var(--soft)}
 .foot button{min-height:44px;padding:0 16px;margin:10px 10px 0 0;border-radius:22px;background:var(--fill);color:var(--tint);font-size:15px;font-weight:500}
+/* installed on a phone, opened flat: the clock and battery float over the top right corner, so keep that corner clear */
+@media (min-width:760px) and (min-aspect-ratio:11/10),(horizontal-viewport-segments:2){
+:root.duo.high{--st:8px;--top:0px}
+.duo .R .when2,.duo .R .title,.duo .R .card .row{padding-right:max(0px,58px - var(--sr))}
+.duo .R .when2 .place{margin-right:0;right:max(0px,58px - var(--sr))}
+.duo .side.R .ear{right:calc(max(var(--sr),84px))}
+.duo #inside>.top:first-child,.duo #inside>.find{padding-right:max(0px,66px - var(--sr))}
+.duo #inside>.find svg{left:11px}
+.duo #bible header{padding-right:max(calc(var(--sr) + 14px),92px)}
+.duo #trips{padding-top:64px;padding-right:max(calc(var(--sr) + 22px),84px)}
+/* room to lift the line being written above the keyboard */
+.typing .side{padding-bottom:64vh}
+}
 /* info overlay: comes with a tap, leaves when you write, scroll or turn */
 #info{position:fixed;z-index:8;left:50%;bottom:calc(max(var(--sb),12px) + var(--kb,0px));translate:-50%;width:max-content;max-width:calc(100vw - 16px);padding:9px 8px 6px;border-radius:26px;background:var(--card);box-shadow:0 0 0 .5px rgba(90,66,30,.22),0 10px 32px -8px rgba(70,45,10,.42);font:500 14px/20px var(--ui);text-align:center;opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);transition:opacity .22s,transform .38s cubic-bezier(.25,1.2,.5,1),visibility .22s,left .4s cubic-bezier(.3,1.1,.5,1)}
 #info.on{opacity:1;visibility:visible;transform:none}
@@ -370,6 +384,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <header><span></span><b id="dtitle">Paper</b><button id="dyeyes">Done</button></header>
 <div class="seg three" role="group" aria-label="Light or dark"><button data-mode="light">Light</button><button data-mode="dark">Dark</button><button data-mode="auto">Match device</button></div>
 <div class="papers" id="papers"></div>
+<label class="switch" id="hirow" hidden><span>Use the top of the screen</span><input type="checkbox" id="hi" role="switch"><small>With the phone open flat, pages start right at the top. Turn this off if iOS blurs the date.</small></label>
 </div></dialog>
 <dialog id="where" class="sheet" aria-labelledby="wtitle"><div class="in">
 <header><button id="wno">Cancel</button><b id="wtitle">Place</b><button id="wyes">Save</button></header>
@@ -994,11 +1009,13 @@ $('bfile').onchange=()=>{const f=$('bfile').files[0];$('bfile').value='';if(f)re
 /* ---- paper picker ---- */
 let lcol=null;
 function dyes(){
+  $('hirow').hidden=!(document.documentElement.classList.contains('duo')&&inset()>0);$('hi').checked=look.high;
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===look.mode));
   $('papers').replaceChildren(...(look.mode==='auto'?['light','dark']:[look.mode]).flatMap(k=>[...(look.mode==='auto'?[make('h3',k==='light'?'When your device is light':'When your device is dark')]:[]),...Object.entries(PAPERS[k]).map(([id,p])=>{
     const b=make('button'),i=make('i','Aa');i.style.background=p[1];i.style.color=p[3];b.append(i,p[0]);b.setAttribute('aria-pressed',look[k]===id);b.onclick=()=>dye({[k]:id});return b})]));
 }
 function dye(o){look=lclean({...look,...o});wear();if(view==='home')placeTile();try{localStorage.setItem('journal-paper',JSON.stringify(look))}catch{}dyes();lcol?.doc('me').set(look).catch(()=>{})}
+$('hi').onchange=()=>dye({high:$('hi').checked});
 $('dye').onclick=()=>{dyes();$('dyes').showModal()};$('dyeyes').onclick=()=>$('dyes').close();
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>dye({mode:b.dataset.mode}));
 
@@ -1169,6 +1186,23 @@ addEventListener('scroll',()=>{if(view==='book'&&span()===1&&!fl&&scrollY>8)info
 const inset=()=>{const e=make('div');e.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';document.body.append(e);const h=e.offsetHeight;e.remove();return h};
 const edge=()=>$('edge').hidden=view!=='book'||inset()>0;
 addEventListener('resize',edge);
+/* two facing pages scroll by themselves, so lift the line being written clear of the keyboard here */
+const touchy=matchMedia('(pointer:coarse)');
+function lineBottom(a){
+  const t=a.getBoundingClientRect();if(!a.classList.contains('body'))return t.bottom;
+  const m=make('div',a.value.slice(0,a.selectionEnd)+'\u200b'),c=getComputedStyle(a);m.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${a.clientWidth}px;font:${c.font};line-height:30px;padding:6px 0 0;white-space:pre-wrap;overflow-wrap:break-word`;
+  a.parentNode.append(m);const h=m.offsetHeight;m.remove();return t.top+h;
+}
+function raise(){
+  const a=document.activeElement,s=sides.find(s=>s.el.contains(a));if(!s||span()!==2||!touchy.matches||!/TEXTAREA|INPUT/.test(a.tagName)||a.type==='date')return;
+  const w=window.visualViewport;let b=w?w.offsetTop+w.height:innerHeight;if(b>innerHeight-100)b=innerHeight*.5; /* some frames never report the keyboard */
+  const y=lineBottom(a),low=b-54;if(y>low)s.el.scrollTop+=y-low;else if(y<56)s.el.scrollTop+=y-56;
+}
+let down=0;
+addEventListener('focusin',x=>{if(!x.target.closest?.('.side')||x.target.type==='date'||span()!==2||!touchy.matches)return;clearTimeout(down);root.classList.add('typing');for(const t of[60,350,700])setTimeout(raise,t)});
+addEventListener('focusout',()=>{clearTimeout(down);down=setTimeout(()=>{if(!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))root.classList.remove('typing')},150)});
+addEventListener('input',x=>{if(x.target.closest?.('.side'))requestAnimationFrame(raise)});
+window.visualViewport?.addEventListener('resize',raise);
 /* sit above the on-screen keyboard */
 const vv=window.visualViewport,lift=()=>root.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');
 if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
