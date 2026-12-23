@@ -2,7 +2,7 @@
 
 A personal journal that looks and turns like a paperback. It is a plain web page with no build step. Add it to a phone's Home Screen and it works with no connection.
 
-**Open it:** https://txcreedbaseball-oss.github.io/paperback-journal/
+**Open it:** https://txcreedbaseball-oss.github.io/Paperback-journal/
 
 Everything you write stays on your device. Nothing is sent anywhere, and no journal pages are stored in this repository.
 
