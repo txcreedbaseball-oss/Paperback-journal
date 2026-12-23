@@ -1,0 +1,50 @@
+# Paperback journal
+
+A personal journal that looks and turns like a paperback. It is a plain web page with no build step. Add it to a phone's Home Screen and it works with no connection.
+
+**Open it:** https://txcreedbaseball-oss.github.io/paperback-journal/
+
+Everything you write stays on your device. Nothing is sent anywhere, and no journal pages are stored in this repository.
+
+## What it does
+
+- Dated pages with a daily check-in: mood, water, how you feel, gratitude, reminders, tomorrow
+- One page at a time on small screens, two facing pages on wide or unfolded ones
+- Page curl that follows your finger
+- Photo collages with captions, and a photo cover for any month
+- Places on pages, and a map of all of them
+- The whole Bible, to read offline
+- Back up everything to one file and restore it on another device
+- Light, dark or match-device paper colors
+
+The same page also runs as a Claude artifact. There it syncs through Claude and adds faith footnotes, and an editable list of what Claude remembers about you.
+
+## Files
+
+| Path | What it holds |
+| --- | --- |
+| `index.html` | The whole app: styles, markup and script |
+| `local.js` | On-device storage, used only outside Claude |
+| `sw.js` | Keeps the app on the device so it opens offline |
+| `manifest.webmanifest`, `icons/` | Home Screen name and icon |
+| `bible/*.json` | One file per book, each row `[chapter, verse, text]` |
+| `map/base.json` | Coast, lakes, rivers, roads and borders. Each row is `[kind, rank, x, y, dx, dy, ...]` in Web Mercator units, where the world is 2^20 wide |
+| `map/towns.json` | Town names, coordinates and populations |
+
+## Installing on iPhone
+
+1. Open the link above in Safari while you have a connection.
+2. Tap Share, then Add to Home Screen.
+3. Open it once from the new icon, still connected, so it can save itself to the phone.
+
+Safari and the Home Screen icon keep separate storage, so write from the icon. Use **Back up** at the bottom of Contents regularly. Deleting the app deletes its pages.
+
+## Changing it
+
+    python3 -m http.server 8000
+
+Then open http://localhost:8000. With every release, raise `VERSION` in `sw.js`, or installed copies keep the old one. If you add a file, list it there too.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md) for the Bible and map data licenses.
