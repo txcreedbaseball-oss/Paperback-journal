@@ -60,7 +60,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
 <symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 3 2.5 4-4 4.500 4.500"/></symbol>
-<symbol id="i-foot" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20M16.200 8.500v5M14.500 10.200h3.400"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/></symbol></defs></svg>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.600 5.500 5.600 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.700 2.200-5 .3 1.600 1 2.400 1.900 2.800C10.300 8.800 10.700 5.500 12 3z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol><symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8.500V6.500A2.500 2.500 0 0 1 6.500 4h2M15.500 4h2A2.500 2.500 0 0 1 20 6.500v2M20 15.500v2a2.500 2.500 0 0 1-2.500 2.500h-2M8.500 20h-2A2.500 2.500 0 0 1 4 17.500v-2M9 9.300v1.200M15 9.300v1.200M12 9.300v3.500h-1M9 15.200q3 2.200 6 0"/></symbol><symbol id="i-foot" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20M16.200 8.500v5M14.500 10.200h3.400"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/></symbol></defs></svg>
 
 <main id="home">
 <style>
@@ -91,6 +91,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <button class="by" id="by"></button>
 <h1>Journal</h1>
 <p class="vol" id="vol"></p>
+<div id="back2" hidden><button id="bgo"><span><small></small><b></b><i></i></span></button><button id="bno" aria-label="Don’t show this page again"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <div id="start"><button id="write">Write today’s page</button><button id="addnow" aria-label="Add photos or videos to today’s page" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button></div>
 <button class="rnd" id="dress" aria-label="Change cover" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button>
 </section>
@@ -130,13 +131,15 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <section id="inside" class="paper">
 <div class="top"><h2 id="head">Contents</h2><button class="rnd" id="dye" aria-label="Paper colour"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button><button class="rnd" id="ears" aria-pressed="false" aria-label="Show bookmarked pages only"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg></button><button class="rnd" id="add" aria-label="Add a page"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
 <div class="find"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search every page" autocomplete="off"></div>
+<div id="nudge" hidden><p><b></b><span></span></p><div><button id="nyes">Back up now</button><button id="nno">Not now</button></div></div>
 <ul id="list"></ul>
 <p id="note">Opening your journal…</p>
 <div id="month"></div>
+<button id="prayers" hidden><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span><b>Prayers</b><i></i></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
 <button id="places" hidden><canvas></canvas><span>Places<b></b></span></button>
 <div class="top"><h2>Your shelf</h2></div>
 <div id="shelf"></div>
-<div id="foot"><span id="sync" role="status"></span><button id="read">Read the Bible</button><button id="backup" hidden>Back up</button><button id="restore" hidden>Restore</button><button id="knowme" hidden>What Claude remembers</button><button id="copy" hidden>Download a copy</button></div>
+<div id="foot"><span id="sync" role="status"></span><button id="read">Read the Bible</button><button id="safety" hidden>Lock</button><button id="backup" hidden>Back up</button><button id="restore" hidden>Restore</button><button id="knowme" hidden>What Claude remembers</button><button id="copy" hidden>Download a copy</button></div>
 </section>
 </main>
 
@@ -249,9 +252,34 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 .mosaic em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,10,5,.45);color:#fff;font:600 24px/1 var(--ui)}
 .photos p{font:400 14px/22px var(--ui);color:var(--soft);padding:6px 2px 0}
 .photos .gone{display:grid;place-items:center;height:100%;padding:8px;font:400 13px/18px var(--ui);color:var(--soft)}
+/* a page from this day, further back */
+#back2{margin-top:auto;max-width:380px;display:flex;align-items:stretch;border-radius:18px;background:rgba(20,10,14,.5);color:#fff8ea;text-shadow:none;overflow:hidden}#back2[hidden]{display:none}#back2:not([hidden])+#start{margin-top:12px}
+#bgo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 14px;text-align:left}#bgo img{order:-1;width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;margin-left:-4px}#bgo span{min-width:0;flex:1}
+#bgo small{display:block;font:500 13px/18px var(--ui);opacity:.85}#bgo b{display:block;font:600 17px/22px var(--serif)}#bgo i{display:block;font:400 14px/19px var(--ui);opacity:.85}#bgo b,#bgo i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bgo i:empty{display:none}
+#bno{flex:none;width:46px;display:grid;place-items:center;opacity:.8}#bno svg{width:18px;height:18px}
+#nudge{background:var(--card);border-radius:16px;padding:14px 16px 6px;margin-bottom:18px}#nudge[hidden]{display:none}#nudge b{display:block;font:600 17px/23px var(--ui)}#nudge span{display:block;font:400 15px/21px var(--ui);color:var(--soft)}#nudge div{display:flex;gap:22px}#nudge button{min-height:46px;font-size:16px;font-weight:600;color:var(--tint)}#nudge #nno{font-weight:400;color:var(--soft)}
+#prayers{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px 10px 16px;margin:4px 0 18px;border-radius:16px;background:var(--card);text-align:left}#prayers[hidden]{display:none}#prayers svg:first-child{color:var(--tint);width:26px;height:26px}#prayers svg:last-child{width:18px;height:18px;color:var(--soft)}#prayers span{flex:1;min-width:0}#prayers b{display:block;font:600 17px/23px var(--serif)}#prayers i{display:block;font:400 15px/21px var(--ui);color:var(--soft)}
+#safety{min-height:44px;color:var(--tint);font-size:15px;font-weight:500}
+.adds{display:flex;flex-wrap:wrap;gap:0 22px}.photos:empty+.adds{margin-top:8px}
+.addp{display:flex;align-items:center;gap:7px;min-height:45px;font-size:15px;font-weight:500;color:var(--tint)}.addp svg{width:21px;height:21px;flex:none}
+.prays:empty{display:none}.prays button{display:flex;gap:9px;width:100%;min-height:44px;padding:9px 12px;margin-bottom:6px;border-radius:12px;background:var(--card);text-align:left;font:400 17px/25px var(--serif)}.prays span{min-width:0;overflow-wrap:break-word}.prays small{display:block;font:500 13px/18px var(--ui);color:var(--tint)}
+#pray textarea{display:block;width:100%;min-height:104px;padding:12px 14px;border-radius:14px;background:var(--paper);font:400 18px/26px var(--serif);resize:none;field-sizing:content;max-height:34vh;margin-top:4px}#pray #pnote{min-height:80px;margin-bottom:6px}
+.pdate{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px}.pdate input{height:44px;font:400 17px/44px var(--ui)}
+#pmsg,#sfmsg{color:var(--soft);font-size:14px;line-height:20px;text-align:center;min-height:20px}#safe .lead{color:var(--soft);font-size:14px;line-height:20px;padding-top:10px}
+#plist{list-style:none;padding:0}#plist li+li{border-top:1px solid var(--rule)}#plist button{display:block;width:100%;padding:13px 2px;text-align:left;font:400 18px/26px var(--serif);overflow-wrap:break-word}#plist small{display:block;font:400 14px/20px var(--ui);color:var(--soft)}#plist em{display:block;font-style:normal;font-size:16px;line-height:23px;color:var(--tint)}#pnone{color:var(--soft);padding:22px 8px;text-align:center}#pnone:empty{display:none}
+/* the lock covers everything, and so does leaving the app, so nothing shows in the app switcher */
+.locked #home,.locked #page,.locked #info,.veil body{visibility:hidden}
+#lock{border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--c);color:#fff8ea;visibility:visible;overflow-y:auto}#lock[open]{display:grid;place-items:center}#lock::backdrop{background:var(--c)}
+#lock>div{width:min(300px,100%);padding:calc(var(--st) + 10px) 0 calc(var(--sb) + 10px);text-align:center}#lktitle{display:block;font:600 27px/34px var(--serif)}#lksub{font:400 15px/20px var(--ui);opacity:.88;min-height:20px;padding-inline:8px}
+#dots{display:flex;justify-content:center;gap:18px;margin:18px 0 20px}#dots i{width:13px;height:13px;border-radius:50%;border:1.500px solid #fff8ea}#dots i.on{background:#fff8ea}#dots.no{animation:no .4s}@keyframes no{25%{transform:translateX(-12px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
+#pad{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:12px 20px}#pad button{height:72px;border-radius:36px;background:rgba(255,248,234,.14);font:400 30px/72px var(--ui);display:grid;place-items:center}#pad button:active{background:rgba(255,248,234,.34)}#pad button.bare{background:none;font-size:16px}#pad svg{width:32px;height:32px}
+#lkalt{min-height:44px;margin-top:10px;font-size:15px;opacity:.9}#lock :focus-visible{outline-color:#fff8ea}
+@media(max-height:620px){#pad{gap:8px 20px}#pad button{height:56px;line-height:56px;border-radius:28px}#dots{margin:10px 0 12px}#lkalt{margin-top:2px}}
+@media(max-height:400px){#lock>div{width:min(560px,100%);display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:center}#pad{grid-column:2;grid-row:1/5}#pad button{height:54px}}
+@media(prefers-reduced-motion:reduce){#dots.no{animation:none}}
 /* always in sight, so adding a picture never needs the hidden toolbar */
-.addm{display:none;align-items:center;gap:8px;align-self:flex-start;min-height:45px;padding:0 4px 0 0;font-size:15px;font-weight:500;color:var(--tint)}.addm svg{width:21px;height:21px;flex:none}
-.canadd .addm{display:flex}.photos:empty+.addm{margin-top:8px}
+.addm{display:none;align-items:center;gap:8px;min-height:45px;padding:0;font-size:15px;font-weight:500;color:var(--tint)}.addm svg{width:21px;height:21px;flex:none}
+.canadd .addm{display:flex}
 .mosaic .play{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 9px;border-radius:13px;background:rgba(15,10,5,.62);color:#fff;font:600 13px/26px var(--ui);font-style:normal}.mosaic .play::before{content:"";border-left:9px solid;border-block:5.5px solid transparent}
 .mosaic .pct{position:absolute;inset:auto 0 8px;text-align:center;color:#fff;font:600 13px/18px var(--ui);text-shadow:0 1px 5px #000;z-index:1}
 .side.drop{box-shadow:inset 0 0 0 3px var(--tint)}
@@ -376,7 +404,8 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <div class="lines"><label><span>Grateful for</span><textarea data-k="grateful" rows="1" maxlength="600" aria-label="Grateful for"></textarea></label><label><span>Reminders</span><textarea data-k="notes" rows="1" maxlength="600" aria-label="Reminders"></textarea></label><label><span>Tomorrow</span><textarea data-k="tomorrow" rows="1" maxlength="600" aria-label="Tomorrow"></textarea></label></div><p class="left"></p></div>
 </div>
 <div class="photos"></div>
-<button class="addm"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg><span>Add photos or videos</span></button>
+<div class="adds"><button class="addm"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg><span>Add photos or videos</span></button><button class="addp"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span>Prayer</span></button></div>
+<div class="prays"></div>
 <div class="write"><textarea class="body" aria-label="Your page" autocapitalize="sentences" spellcheck="true"></textarea></div>
 <div class="mark"></div>
 </article></template>
@@ -412,6 +441,31 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 </div></dialog>
 <dialog id="bible" aria-label="Bible"><header><button class="rnd" id="bprev" aria-label="Previous chapter"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><div><select id="bbook" aria-label="Book"></select><select id="bchap" aria-label="Chapter"></select></div><button class="rnd" id="bnext" aria-label="Next chapter"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button><button class="rnd" id="bclose" aria-label="Close the Bible"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header><div id="btext" tabindex="0"></div></dialog>
 <input type="file" id="bfile" hidden>
+<dialog id="pray" class="sheet" aria-labelledby="ptitle"><div class="in">
+<header><button id="pno">Cancel</button><b id="ptitle">Prayer</b><button id="pyes">Save</button></header>
+<textarea id="ptext" maxlength="1200" placeholder="What are you praying for?" aria-label="What are you praying for?"></textarea>
+<label class="switch" id="pansrow"><span>Answered</span><input type="checkbox" id="pans" role="switch"></label>
+<div id="phow" hidden><label class="pdate"><span>On</span><input type="date" id="pdate"></label><textarea id="pnote" maxlength="1200" placeholder="How was it answered?" aria-label="How was it answered?"></textarea></div>
+<button class="big quiet" id="ppage" hidden></button>
+<button class="big quiet" id="pdel">Remove prayer</button>
+<p id="pmsg" role="status"></p>
+</div></dialog>
+<dialog id="prayed" class="sheet" aria-labelledby="ltitle2"><div class="in">
+<header><button id="pladd">Add</button><b id="ltitle2">Prayers</b><button id="plyes">Done</button></header>
+<div class="seg" role="group" aria-label="Which prayers"><button id="popen" aria-pressed="true">Praying</button><button id="pdone" aria-pressed="false">Answered</button></div>
+<ul id="plist"></ul><p id="pnone"></p>
+</div></dialog>
+<dialog id="safe" class="sheet" aria-labelledby="sftitle"><div class="in">
+<header><span></span><b id="sftitle">Lock</b><button id="sfyes">Done</button></header>
+<label class="switch"><span>Lock this journal</span><input type="checkbox" id="lkon" role="switch"><small>Asks for your passcode when you open the journal, or come back after a minute away.</small></label>
+<label class="switch" id="lkfrow" hidden><span>Unlock with Face ID</span><input type="checkbox" id="lkface" role="switch"><small>iOS saves a passkey for this journal. Your passcode still works too.</small></label>
+<button class="big quiet" id="lkchange" hidden>Change passcode</button>
+<p class="lead">This keeps people out of the app. It doesn’t encrypt your pages, and backup files aren’t locked.</p>
+<p id="sfmsg" role="status"></p>
+</div></dialog>
+<dialog id="lock" aria-labelledby="lktitle"><div>
+<b id="lktitle"></b><p id="lksub" role="status"></p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="pad"></div><button id="lkalt"></button></div></dialog>
 <dialog id="about" class="sheet" aria-labelledby="atitle"><div class="in">
 <header><span></span><b id="atitle">What Claude remembers</b><button id="abyes">Done</button></header>
 <p class="lead">Claude reads this list before it writes your footnotes. Fix or remove anything that’s off.</p>
@@ -480,7 +534,7 @@ try{
 const wide=matchMedia('(min-width:760px) and (min-aspect-ratio:11/10),(horizontal-viewport-segments:2)');
 let view='home',act=null;
 const sides=[0,1].map(k=>{const el=$('side').content.firstElementChild.cloneNode(true),s={k,el,id:null,fresh:null,dated:false,shown:''};el.classList.add(k?'R':'L');$('page').append(el);
-  for(const c of['ear','when','dtext','title','photos','addm','place','body','mark','card','sum','left','fold2'])s[c]=el.querySelector('.'+c);return s});
+  for(const c of['ear','when','dtext','title','photos','addm','addp','prays','place','body','mark','card','sum','left','fold2'])s[c]=el.querySelector('.'+c);return s});
 act=sides[0];
 
 const pclean=p=>p&&Math.abs(p.lat)<=85&&Math.abs(p.lng)<=180&&typeof p.name==='string'&&p.name.trim()?{name:p.name.trim().slice(0,60),lat:+(+p.lat).toFixed(4),lng:+(+p.lng).toFixed(4)}:null;
@@ -533,7 +587,7 @@ function status(){
   if(dirty.size&&(offline||!col))t=localOK?'Not synced yet':'Not saved. Copy your words before closing';
   bar(t);
   let bk=0;try{bk=+localStorage.getItem('journal-backup')||0}catch{}
-  $('sync').textContent=dirty.size||offline?t:!ready?'':window.LOCAL?'Saved on this device. '+(bk?'Last backup '+new Date(bk).toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.'+(Date.now()-bk>12096e5?' Time for a new one.':''):E.size?'Not backed up yet.':''):'All pages saved';
+  $('sync').textContent=dirty.size||offline?t:!ready?'':window.LOCAL?'Saved on this device. '+(bk?'Last backup '+new Date(bk).toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.'+(Date.now()-bk>6048e5?' Time for a new one.':''):E.size?'Not backed up yet.':''):'All pages saved';
 }
 async function push(id){
   if(!col||busy.has(id))return;busy.add(id);status();
@@ -584,7 +638,7 @@ function home(){
   $('note').hidden=!!hits.length;
   $('note').textContent=!ready&&!all.length?(offline?'Your saved pages can’t be reached right now. You can still write, and it will sync later.':'Opening your journal…'):q?'No page mentions that.':onlyEars?'No bookmarks yet. Tap a page, then the ribbon button.':'No pages in '+monthName(vol)+' yet.';
   const n={[t.slice(0,7)]:0,[vol]:0};all.forEach(e=>{const m=e.date.slice(0,7);n[m]=(n[m]||0)+1});
-  month(all);placeTile();
+  month(all);prayTile();remind(all);lookBack(all);placeTile();
   $('shelf').replaceChildren(...Object.keys(n).sort().map(m=>{
     const b=make('button',monthName(m),'spine');b.append(make('em',n[m]||''));
     b.style.cssText=`background-color:${colour(m)};width:${Math.min(76,44+n[m])}px;height:${206+(+m.slice(5)*37%4)*12}px`;
@@ -1012,7 +1066,7 @@ async function backup(){
   const b=$('backup');b.disabled=true;b.textContent='Backing up…';let missed=0;
   try{
     flush();const all=sorted(),clips=new Set(all.flatMap(e=>e.photos.map(p=>p.v).filter(Boolean))),ids=new Set([...all.flatMap(e=>e.photos.map(p=>p.id)),...Object.values(covers).map(c=>c.photo).filter(Boolean)]),out=['[\n'+JSON.stringify({k:'journal',v:1,made:new Date().toISOString(),pages:all.length,photos:ids.size})];
-    all.forEach(e=>out.push(',\n'+JSON.stringify({k:'page',e})));out.push(',\n'+JSON.stringify({k:'covers',covers}),',\n'+JSON.stringify({k:'look',look}));if(meReady)out.push(',\n'+JSON.stringify({k:'me',me}));
+    all.forEach(e=>out.push(',\n'+JSON.stringify({k:'page',e})));out.push(',\n'+JSON.stringify({k:'covers',covers}),',\n'+JSON.stringify({k:'look',look}));if(meReady)out.push(',\n'+JSON.stringify({k:'me',me}));if(P.size)out.push(',\n'+JSON.stringify({k:'prayers',list:[...P.values()]}));
     for(const id of ids){try{const r=await fetch(src(id));if(!r.ok)throw 0;const x=await r.blob();out.push(new Blob([',\n{"k":"photo","id":'+JSON.stringify(id)+',"type":'+JSON.stringify(x.type||'image/jpeg')+',"data":"',await b64(x),'"}']))}catch{missed++}}
     /* videos go in pieces, so a long one never has to fit in memory at once */
     for(const id of clips){const had=out.length;try{const r=await fetch(src(id));if(!r.ok)throw 0;const x=await r.blob(),step=3145728;for(let a=0;a<x.size;a+=step)out.push(new Blob([',\n{"k":"clip","id":'+JSON.stringify(id)+',"type":'+JSON.stringify(x.type||'video/mp4')+',"data":"',await b64(x.slice(a,a+step)),'"}']))}catch{out.length=had;missed++}}
@@ -1024,7 +1078,7 @@ async function backup(){
   b.disabled=false;b.textContent='Back up';
 }
 async function restore(file){
-  const b=$('restore');b.disabled=true;b.textContent='Restoring…';let n=0,lost=0;
+  const b=$('restore');b.disabled=true;b.textContent='Restoring…';let n=0,m=0,lost=0;
   try{
 /* note where each picture sits in the file and read it only when its turn comes */
     const pics=new Map,rows=[],text=(a,b)=>file.slice(a,b).text(),row=async(a,b)=>JSON.parse((await text(a,b)).replace(/,$/,''));
@@ -1038,14 +1092,130 @@ async function restore(file){
         const ph=[];for(const p of e.photos){const old=have?.photos.some(q=>q.id===p.id),id=old?p.id:await bring(p.id);if(!id)continue;const n={...p,id};if(p.v&&!old){const v=await bring(p.v);if(v)n.v=v;else{delete n.v;delete n.s}}ph.push(n)}e.photos=ph;E.set(e.id,e);keep(e.id,e);dirty.add(e.id);n++}
       else if(o.k==='covers'){for(const[k,v]of Object.entries(o.covers||{})){if(covers[k]||!/^(all|\d{4}-\d\d)$/.test(k))continue;const c=cclean(v);if(c.photo){c.photo=await bring(c.photo);if(!c.photo)continue}covers={...covers,[k]:c};await ccol?.doc(k).set(c)}cache()}
       else if(o.k==='look'){if(!look.name&&o.look?.name)dye({name:o.look.name})}
+      else if(o.k==='prayers'&&rcol){for(const x of Array.isArray(o.list)?o.list:[]){if(!/^[\w-]+$/.test(x?.id||''))continue;const p=rclean(x.id,x),have=P.get(p.id);if(!p.text||have&&have.updated>=p.updated)continue;await keepPrayer(p);m++}}
       else if(o.k==='me'&&meReady&&!me.notes.length){me=mclean(o.me);me.auto=false;await saveMe()}
     }
-    flush();say((n?`Restored ${n} ${n===1?'page':'pages'}`:'Everything in that file is already here')+(lost?`. ${lost} ${lost===1?'photo or video was':'photos or videos were'} missing`:''));
+    flush();say((n||m?'Restored '+[n?n+(n===1?' page':' pages'):'',m?m+(m===1?' prayer':' prayers'):''].filter(Boolean).join(' and '):'Everything in that file is already here')+(lost?`. ${lost} ${lost===1?'photo or video was':'photos or videos were'} missing`:''));
   }catch{say('That doesn’t look like a journal backup')}
   b.disabled=false;b.textContent='Restore';home();
 }
 $('backup').onclick=backup;$('restore').onclick=()=>$('bfile').click();
 $('bfile').onchange=()=>{const f=$('bfile').files[0];$('bfile').value='';if(f)restore(f)};
+
+/* a week without a backup, with new writing since: say so at the top of Contents */
+const kept=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}return null};
+function remind(all){
+  const el=$('nudge'),bk=+kept('journal-backup')||0,nap=+kept('journal-snooze')||0,news=l=>l.filter(x=>x.updated>bk).length,n=news(all),m=news([...P.values()]),first=Math.min(...all.map(e=>e.created||Date.now()));
+  el.hidden=!(window.LOCAL&&saver&&n+m&&Date.now()>nap&&!$('q').value&&(bk?Date.now()-bk>6048e5:Date.now()-first>864e5));if(el.hidden)return;
+  el.querySelector('b').textContent=(n?n+(n===1?' page':' pages'):m+(m===1?' prayer':' prayers'))+(n+m===1?' isn’t':' aren’t')+' backed up';
+  el.querySelector('span').textContent='They’re only on this phone. Tap Back up now, then Save to Files and pick iCloud Drive.';
+}
+$('nyes').onclick=()=>backup();$('nno').onclick=()=>{kept('journal-snooze',Date.now()+1728e5);home()};
+
+/* ---- look back: the same day a year, a month or a week ago ---- */
+const LONG={month:'long',day:'numeric',year:'numeric'},iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+let backId=null;const noBack=()=>{try{return JSON.parse(kept('journal-nolook'))||[]}catch{return[]}};
+function lookBack(all){
+  const t=day(today()),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(),skip=noBack(),tries=[];
+  const at=(yy,mm,label)=>{const x=new Date(yy,mm,d);if(x.getDate()===d)tries.push([iso(x),label])};
+  for(let i=1;i<=30;i++)at(y-i,m,i===1?'A year ago today':i+' years ago today');at(y,m-6,'Six months ago today');at(y,m-1,'A month ago today');tries.push([iso(new Date(y,m,d-7)),'A week ago today']);
+  /* pages about a crisis are never brought up by surprise */
+  let e=null,label='';for(const[k,l]of tries){e=all.find(e=>e.date===k&&!skip.includes(e.id)&&!heavy(e)&&(e.title||e.body.trim()||e.photos.length));if(e){label=l;break}}
+  backId=e?.id||null;$('back2').hidden=!e;if(!e)return;
+  const g=$('bgo'),text=e.body.replace(/\s+/g,' ').trim();g.querySelector('img')?.remove();g.querySelector('small').textContent=label;g.querySelector('b').textContent=e.title||text||e.photos[0]?.cap||'Photo';g.querySelector('i').textContent=e.title?text.slice(0,120):'';
+  if(e.photos[0]){const im=make('img');im.alt='';im.onerror=()=>im.remove();im.src=src(e.photos[0].id);g.append(im)}
+}
+$('bgo').onclick=()=>{const i=indexOf(backId);if(i>=0)go(i,1)};
+$('bno').onclick=()=>{const id=backId;kept('journal-nolook',JSON.stringify([...noBack(),id].slice(-400)));home();say('That page won’t come up again',()=>{kept('journal-nolook',JSON.stringify(noBack().filter(x=>x!==id)));home()})};
+
+/* ---- prayers ---- */
+const P=new Map;let rcol=null,pr=null,prDone=false;
+const ymd=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'';
+const rclean=(id,d)=>({id,text:str(d?.text,1200),date:ymd(d?.date)||today(),page:/^[\w-]+$/.test(d?.page||'')?d.page:'',answered:ymd(d?.answered),note:str(d?.note,1200),created:+d?.created||0,updated:+d?.updated||0});
+const prayList=()=>[...P.values()].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.created-a.created);
+const keepPrayer=async p=>{const{id,...d}=p;await rcol.doc(id).set(d);P.set(id,p)};
+function prayed(){if(view==='home')home();else sides.forEach(prays);if($('prayed').open)praylist()}
+function prayTile(){const n=[...P.values()],a=n.filter(p=>p.answered).length,o=n.length-a;$('prayers').hidden=!rcol;$('prayers').querySelector('i').textContent=n.length?[o?o+' open':'',a?a+' answered':''].filter(Boolean).join(', '):'Keep a list, and mark the ones that are answered'}
+function prays(s){const l=s.id?prayList().filter(p=>p.page===s.id):[];s.addp.hidden=!rcol;s.prays.replaceChildren(...l.map(p=>{const b=make('button'),t=make('span');t.append(make('small',p.answered?'Answered '+fmt(p.answered,{month:'long',day:'numeric'}):'Prayer'),p.text);b.append(t);b.onclick=()=>prayer(p);return b}))}
+function praylist(){
+  const l=prayList().filter(p=>!!p.answered===prDone);if(prDone)l.sort((a,b)=>a.answered<b.answered?1:-1);$('popen').setAttribute('aria-pressed',!prDone);$('pdone').setAttribute('aria-pressed',prDone);
+  $('plist').replaceChildren(...l.map(p=>{const li=make('li'),b=make('button',p.text);if(p.answered&&p.note)b.append(make('em',p.note));b.append(make('small',prDone?`Prayed ${fmt(p.date,LONG)}. Answered ${fmt(p.answered,LONG)}`:'Since '+fmt(p.date,LONG)));b.onclick=()=>prayer(p);li.append(b);return li}));
+  $('pnone').textContent=l.length?'':prDone?'When a prayer is answered, open it and turn on Answered. It will be kept here.':'No open prayers. Tap Add to write one.';
+}
+function prayer(p,page){
+  pr=p||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),text:'',date:today(),page:page||'',answered:'',note:'',created:Date.now(),updated:0};const old=!!p;
+  $('ptitle').textContent=old?'Prayer':'New prayer';$('ptext').value=pr.text;$('pans').checked=!!pr.answered;$('pansrow').hidden=$('pdel').hidden=!old;$('phow').hidden=!pr.answered;$('pdate').value=pr.answered||today();$('pdate').max=today();$('pnote').value=pr.note;$('pmsg').textContent='';
+  $('ppage').hidden=!old||!E.has(pr.page)||view==='book';if(!$('ppage').hidden)$('ppage').textContent='Open the page from '+fmt(E.get(pr.page).date,{month:'long',day:'numeric'});
+  $('pyes').disabled=!pr.text;info(false);$('pray').showModal();if(!old)$('ptext').focus();
+}
+$('ptext').oninput=()=>$('pyes').disabled=!$('ptext').value.trim();
+$('pans').onchange=()=>$('phow').hidden=!$('pans').checked;
+$('pno').onclick=()=>$('pray').close();
+$('pyes').onclick=async()=>{
+  const p=rclean(pr.id,{...pr,text:$('ptext').value,answered:$('pans').checked?ymd($('pdate').value)||today():'',note:$('pans').checked?$('pnote').value:pr.note,updated:Date.now()});$('pyes').disabled=true;
+  try{await keepPrayer(p);$('pray').close();prayed();if(p.answered&&!pr.answered)say('Marked as answered')}catch{$('pmsg').textContent='That didn’t save. Check your connection and try again.'}$('pyes').disabled=false;
+};
+$('pdel').onclick=async()=>{const p=pr;try{await rcol.doc(p.id).delete();P.delete(p.id);$('pray').close();prayed();say('Prayer removed',()=>keepPrayer(p).then(prayed).catch(()=>say('That didn’t come back. Try again')))}catch{$('pmsg').textContent='That didn’t work. Check your connection and try again.'}};
+$('ppage').onclick=()=>{const i=indexOf(pr.page);$('pray').close();$('prayed').close();if(i>=0)go(i,1)};
+sides.forEach(s=>s.addp.onclick=()=>{if(s.id)prayer(null,s.id)});
+$('prayers').onclick=()=>{prDone=false;praylist();$('prayed').showModal()};$('plyes').onclick=()=>$('prayed').close();$('pladd').onclick=()=>prayer();
+$('popen').onclick=()=>{prDone=false;praylist()};$('pdone').onclick=()=>{prDone=true;praylist()};
+
+/* ---- lock: a passcode, with Face ID in front of it. It hides the pages; it does not encrypt them ---- */
+const LK='journal-lock',lk=()=>{try{return JSON.parse(kept(LK))}catch{return null}},lkset=o=>kept(LK,JSON.stringify({...lk(),...o})),root_=document.documentElement;
+const b6=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un6=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const hash=async(code,salt)=>b6(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un6(salt),iterations:200000},await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']),256));
+let locked=false,typed='',onCode=null,facing=false,left=0,DAYMS=864e5;
+const dots=()=>[...$('dots').children].forEach((i,n)=>i.classList.toggle('on',n<typed.length));
+function askCode(title,sub,alt,fn){typed='';dots();onCode=fn;$('lktitle').textContent=title;$('lksub').textContent=sub;$('lkalt').textContent=alt;$('kface').style.visibility=locked&&lk()?.cred?'':'hidden';if(!$('lock').open)$('lock').showModal()}
+const wrong=t=>{$('lksub').textContent=t;$('dots').classList.remove('no');void $('dots').offsetWidth;$('dots').classList.add('no');typed='';dots()};
+async function key(k){if(!onCode||typed.length>3)return;if(k==='del')typed=typed.slice(0,-1);else typed+=k;dots();if(typed.length===4){const c=typed;await new Promise(r=>setTimeout(r,120));await onCode(c)}}
+$('pad').append(...[1,2,3,4,5,6,7,8,9,'face',0,'del'].map(k=>{const b=make('button',k==='face'?null:k==='del'?'Delete':k,typeof k==='number'?'':'bare');if(k==='face'){b.id='kface';b.setAttribute('aria-label','Unlock with Face ID');b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-face"/></svg>';b.onclick=()=>face(true)}else b.onclick=()=>key(k);return b}));
+$('lock').addEventListener('keydown',x=>{if(/^\d$/.test(x.key))key(x.key);else if(x.key==='Backspace')key('del')});
+$('lock').addEventListener('cancel',x=>{if(locked)x.preventDefault()});
+$('lock').addEventListener('close',()=>{if(locked)$('lock').showModal();else onCode=null});
+function unlock(){locked=false;root_.classList.remove('locked');lkset({miss:0,until:0,reset:0});$('lock').close()}
+function lockUp(){
+  const o=lk();if(!o||locked)return;
+  if(o.reset&&Date.now()-o.reset>=DAYMS){localStorage.removeItem(LK);root_.classList.remove('locked');return say('The lock was turned off, as you asked')}
+  locked=true;root_.classList.add('locked');document.activeElement?.blur?.();
+  askCode('Journal',o.reset?resetText(o.reset):'Enter your passcode',o.reset?'':'Forgot passcode?',async c=>{
+    const o=lk(),wait=Math.ceil(((o.until||0)-Date.now())/1000);if(wait>0)return wrong(`Try again in ${wait<90?wait+' seconds':Math.ceil(wait/60)+' minutes'}`);
+    if(await hash(c,o.salt)===o.hash)return unlock();
+    const miss=(o.miss||0)+1,stop=miss<5?0:[30,60,300,900][Math.min(3,miss-5)];lkset({miss,until:stop?Date.now()+stop*1000:0});wrong(stop?`Wrong passcode. Try again in ${stop<90?stop+' seconds':stop/60+' minutes'}`:'Wrong passcode');
+  });face(false);
+}
+const resetText=t=>'The lock turns off '+new Date(t+DAYMS).toLocaleString('en-US',{weekday:'long',hour:'numeric',minute:'2-digit'})+'. Unlocking cancels that.';
+/* no server can reset a passcode, and deleting the app would lose the pages, so a forgotten one costs a day's wait */
+$('lkalt').onclick=()=>{
+  if(!locked)return $('lock').close();
+  if($('lkalt').dataset.sure){delete $('lkalt').dataset.sure;const t=Date.now();lkset({reset:t});$('lkalt').textContent='';$('lksub').textContent=resetText(t)}
+  else{$('lkalt').dataset.sure=1;$('lkalt').textContent='Turn off the lock in 24 hours';$('lksub').textContent='Your pages stay safe. After 24 hours the journal opens without a passcode.'}
+};
+async function face(tapped){
+  const o=lk();if(!o?.cred||facing||!locked)return;facing=true;
+  try{const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:un6(o.cred),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(locked&&b6(c.rawId)===o.cred&&new Uint8Array(c.response.authenticatorData)[32]&4)unlock()}
+  catch{if(tapped&&locked)$('lksub').textContent='Face ID didn’t work. Enter your passcode'}
+  facing=false;
+}
+function safety(msg=''){const o=lk();$('lkon').checked=!!o;$('lkface').checked=!!o?.cred;$('lkchange').hidden=!o;$('sfmsg').textContent=msg;$('lkfrow').hidden=true;
+  if(o)window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.().then(y=>$('lkfrow').hidden=!y||!lk()).catch(()=>{})}
+function newCode(done){
+  const first=(sub='You’ll type it to open the journal')=>askCode('Choose a passcode',sub,'Cancel',a=>askCode('Type it again','','Cancel',async b=>{
+    if(a!==b){first('Those didn’t match. Start again');return wrong('Those didn’t match. Start again')}
+    const salt=b6(rnd(16));lkset({salt,hash:await hash(a,salt),miss:0,until:0,reset:0});done=null;$('lock').close();safety(lk()?'The lock is on':'This browser can’t keep the passcode')}));
+  first();$('lock').addEventListener('close',()=>safety($('sfmsg').textContent),{once:true});
+}
+$('safety').onclick=()=>{safety();$('safe').showModal()};$('sfyes').onclick=()=>$('safe').close();
+$('lkon').onchange=()=>{if($('lkon').checked)newCode();else{localStorage.removeItem(LK);safety('The lock is off')}};
+$('lkchange').onclick=()=>newCode();
+$('lkface').onchange=async()=>{
+  if(!$('lkface').checked){lkset({cred:''});return safety('Face ID is off. You can delete the saved passkey in the Passwords app')}
+  try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Paperback journal'},user:{id:rnd(16),name:look.name||'Journal',displayName:look.name||'Journal'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});lkset({cred:b6(c.rawId)});safety('Face ID is on')}
+  catch{safety('Face ID wasn’t set up. Your passcode still works')}
+};
+document.addEventListener('visibilitychange',()=>{if(!window.LOCAL||!lk())return;if(document.hidden){left=Date.now();root_.classList.add('veil')}else{root_.classList.remove('veil');if(left&&Date.now()-left>60000)lockUp()}});
 
 /* ---- paper picker ---- */
 let lcol=null;
@@ -1132,7 +1302,7 @@ addEventListener('paste',x=>{const fs=media(x.clipboardData);if(!fs.length||!sto
 const over=x=>{const s=sides.find(s=>s.el.contains(x.target));sides.forEach(o=>o.el.classList.toggle('drop',o===s&&x.type==='dragover'));return s};
 addEventListener('dragover',x=>{if(store&&[...x.dataTransfer.types].includes('Files')){x.preventDefault();over(x)}});
 addEventListener('dragleave',over);
-addEventListener('drop',x=>{if(!store||![...x.dataTransfer.types].includes('Files'))return;x.preventDefault();const s=over(x),fs=media(x.dataTransfer);if(!fs.length)return;if(view==='home')return addToday(fs);const e=s&&entry(s);if(e)add(fs,s.id,e)});
+addEventListener('drop',x=>{if(locked||!store||![...x.dataTransfer.types].includes('Files'))return;x.preventDefault();const s=over(x),fs=media(x.dataTransfer);if(!fs.length)return;if(view==='home')return addToday(fs);const e=s&&entry(s);if(e)add(fs,s.id,e)});
 async function add(fs,id,page){let spot=null;for(const f of fs){if(!film(f))spot=spot||await gps(f).catch(()=>null);await tape(f,id,page)}
   const e=E.get(id);if(!spot||!e||e.place)return;const t=await nearest(spot).catch(()=>null),name=t?townName(t):'Photo location';
   say('Taken near '+name,()=>{const x=E.get(id);if(x&&!x.place){x.place=pclean({name,...spot});touch(id,true);refresh(id)}},null,'Add place')};
@@ -1180,8 +1350,8 @@ function checkin(s){
 const snap15=b=>{b.style.paddingBottom='0px';const h=b.offsetHeight;if(h)b.style.paddingBottom=Math.ceil(h/15)*15-h+'px'};
 function fill(s){const e=entry(s);if(!e)return;
   for(const k of['title','body'])if(s[k].value!==e[k]){const f=s[k],c=f.selectionStart,a=document.activeElement===f;f.value=e[k];if(a)f.setSelectionRange(c,c)}
-  s.body.placeholder=PROMPTS[(day(e.date).getDate()+day(e.date).getMonth()*3+s.k)%PROMPTS.length];checkin(s);prints(s);grow(s);notes(s);meta(s)}
-function put(s,id,fresh){s.id=id;s.fresh=fresh||null;s.dated=false;s.shown='';s.el.scrollTop=0;s.el.classList.toggle('empty',!id);s.el.inert=!id;if(!id){s.photos.replaceChildren();s.photos.style.paddingBottom=0;s.mark.replaceChildren();s.footKey=''}fill(s)}
+  s.body.placeholder=PROMPTS[(day(e.date).getDate()+day(e.date).getMonth()*3+s.k)%PROMPTS.length];checkin(s);prints(s);grow(s);prays(s);notes(s);meta(s)}
+function put(s,id,fresh){s.id=id;s.fresh=fresh||null;s.dated=false;s.shown='';s.el.scrollTop=0;s.el.classList.toggle('empty',!id);s.el.inert=!id;if(!id){s.photos.replaceChildren();s.prays.replaceChildren();s.photos.style.paddingBottom=0;s.mark.replaceChildren();s.footKey=''}fill(s)}
 function showAt(i){
   const o=sorted(),n=span();i=Math.max(0,Math.min(i,o.length));i-=i%n;
   view='book';$('home').hidden=true;$('page').hidden=false;scrollTo(0,0);
@@ -1231,7 +1401,7 @@ $('del').onclick=()=>{const e=E.get(act.id);if(!e)return;const at=indexOf(e.id);
 /* tap the paper to bring the overlay up, tap bare paper again to send it away */
 let dragged=0;
 $('page').addEventListener('click',x=>{
-  if(x.timeStamp-dragged<350||x.target.closest('figure,.mosaic,.addm,.date,.place,.ear,.mark button,.card'))return;
+  if(x.timeStamp-dragged<350||x.target.closest('figure,.mosaic,.adds,.prays,.date,.place,.ear,.mark button,.card'))return;
   const s=sides.find(s=>s.el.contains(x.target)),text=/INPUT|TEXTAREA/.test(x.target.tagName);
   if(s&&s.id)info(text||s!==act||!$('info').classList.contains('on'),s)});
 $('page').addEventListener('pointermove',x=>{if(x.pointerType==='mouse'&&!$('info').classList.contains('on')&&Math.abs(x.movementX)+Math.abs(x.movementY)>6&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))info(true,sides.find(s=>s.el.contains(x.target)))});
@@ -1405,18 +1575,20 @@ async function connect(){
     lcol.onSnapshot(s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;const d=s.docs.find(d=>d.id==='me');if(!d)return;const n=lclean(d.data());if(JSON.stringify(n)===JSON.stringify(look))return;look=n;wear();try{localStorage.setItem('journal-paper',JSON.stringify(look))}catch{}if($('dyes').open)dyes()},()=>{});
     acol=db.collection('data/users/'+uid+'/lists/about');
     acol.onSnapshot(s=>{if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;const d=s.docs.find(d=>d.id==='me'),n=mclean(d?.data());if(meReady&&JSON.stringify(n)===JSON.stringify(me))return;me=n;const first=!meReady;meReady=true;$('knowme').hidden=!!window.LOCAL;if(first&&view==='book')sides.forEach(notes);if($('about').open&&!$('about').contains(document.activeElement))about()},()=>{});
+    rcol=db.collection('data/users/'+uid+'/lists/prayers');
+    rcol.onSnapshot(s=>{if(s.metadata.fromCache)return;P.clear();s.docs.forEach(d=>P.set(d.id,rclean(d.id,d.data())));prayed()},()=>{});
     col.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(wait);receive(s)},fail);
   }catch{fail()}
 }
 async function copies(){
   let d=null;try{d=await window.claude?.use?.('downloads')}catch{}
-  if(!d)return;saver=d;$('copy').hidden=$('backup').hidden=$('restore').hidden=false;
+  if(!d)return;saver=d;$('copy').hidden=$('backup').hidden=$('restore').hidden=false;$('safety').hidden=!window.LOCAL;if(view==='home')home();
   $('copy').onclick=async()=>{const o=sorted();if(!o.length)return;
-    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n['+(p.v?'Video':'Photo')+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
+    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n['+(p.v?'Video':'Photo')+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(P.size?'\n\n# Prayers\n\n'+prayList().map(p=>`- ${p.text.replace(/\s+/g,' ')} (${fmt(p.date,LONG)}${p.answered?'; answered '+fmt(p.answered,LONG)+(p.note?': '+p.note.replace(/\s+/g,' '):''):''})`).join('\n')+'\n':'')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
     try{await d.save({filename:`Journal ${today()}.md`,data:txt})}catch(x){if(x?.code!=='declined')$('sync').textContent='The copy couldn’t be saved here. Try again in a browser.'}};
 }
 for(const[id,d]of drafts()){dirty.add(id);if(!d.del)E.set(id,clean(id,d))}
-const boot=async st=>{wear();if(window.LOCAL_READY)for(const[id,u]of await window.LOCAL_READY)local.set(id,u);home();if(st?.book&&E.has(st.cur))showAt(indexOf(st.cur));connect();copies();camera();mentor();let met=1;try{met=localStorage.getItem('journal-hello')}catch{}if(window.LOCAL&&!met)hello()};
+const boot=async st=>{wear();if(window.LOCAL)lockUp();if(window.LOCAL_READY)for(const[id,u]of await window.LOCAL_READY)local.set(id,u);home();if(st?.book&&E.has(st.cur))showAt(indexOf(st.cur));connect();copies();camera();mentor();let met=1;try{met=localStorage.getItem('journal-hello')}catch{}if(window.LOCAL&&!met&&!locked)hello()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{flush();return{book:view==='book',cur:sides[0].fresh?null:sides[0].id}});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
