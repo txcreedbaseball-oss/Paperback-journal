@@ -5,3 +5,4 @@
 - **US state borders:** [us-atlas](https://github.com/topojson/us-atlas), made from US Census Bureau data.
 - **Towns:** [GeoNames](https://www.geonames.org/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), through the `all-the-cities` package. Filtered and converted.
 - **Fallback typeface:** EB Garamond, loaded from Google Fonts.
+- **Video conversion:** [Mediabunny](https://mediabunny.dev) 1.66.8, licensed [MPL-2.0](https://www.mozilla.org/MPL/2.0/). `lib/mediabunny.js` is an unmodified, minified build of the parts used here; [source](https://github.com/Vanilagy/mediabunny).

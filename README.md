@@ -11,7 +11,7 @@ Everything you write stays on your device. Nothing is sent anywhere, and no jour
 - Dated pages with a daily check-in: mood, water, how you feel, gratitude, reminders, tomorrow
 - One page at a time on small screens, two facing pages on wide or unfolded ones
 - Page curl that follows your finger
-- Photo collages with captions, and a photo cover for any month
+- Photos and videos with captions, added from a button on every page, and a photo cover for any month
 - Places on pages, and a map of all of them
 - The whole Bible, to read offline
 - Back up everything to one file and restore it on another device
@@ -25,6 +25,7 @@ The same page also runs as a Claude artifact. There it syncs through Claude and 
 | --- | --- |
 | `index.html` | The whole app: styles, markup and script |
 | `local.js` | On-device storage, used only outside Claude |
+| `video.js`, `lib/mediabunny.js` | Turns phone videos into MP4 on the device |
 | `sw.js` | Keeps the app on the device so it opens offline |
 | `manifest.webmanifest`, `icons/` | Home Screen name and icon |
 | `bible/*.json` | One file per book, each row `[chapter, verse, text]` |

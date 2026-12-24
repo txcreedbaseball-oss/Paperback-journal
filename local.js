@@ -37,12 +37,22 @@ if (!window.claude?.use) {
   const assets = {
     upload: async (blob, o = {}) => {
       const id = o.id || [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+      const type = o.type || blob.type, full = e => ({ code: e.code === 'quota_exceeded' ? 'quota_or_state' : 'store_unavailable' });
+      /* videos are kept in 1 MB parts, so playing one never loads the whole file; the last write makes it count */
+      if (/^video\//.test(type)) {
+        const step = 1048576;
+        try {
+          for (let i = 0; i * step < blob.size; i++) { const buf = await blob.slice(i * step, (i + 1) * step).arrayBuffer(); await run('blobs', 'readwrite', s => s.put({ id: `${id}.${i}`, buf })); }
+          await run('blobs', 'readwrite', s => s.put({ id, type, size: blob.size, step }));
+        } catch (e) { await assets.delete(id).catch(() => {}); throw full(e); }
+        return { id };
+      }
       const buf = await blob.arrayBuffer();
-      try { await run('blobs', 'readwrite', s => s.put({ id, type: o.type || blob.type, buf })); }
-      catch (e) { throw { code: e.code === 'quota_exceeded' ? 'quota_or_state' : 'store_unavailable' }; }
+      try { await run('blobs', 'readwrite', s => s.put({ id, type, buf })); }
+      catch (e) { throw full(e); }
       return { id };
     },
-    delete: async id => { await run('blobs', 'readwrite', s => s.delete(id)); return { deleted: true }; }
+    delete: async id => { await run('blobs', 'readwrite', s => { s.delete(IDBKeyRange.bound(id + '.', id + '.~')); return s.delete(id); }); return { deleted: true }; }
   };
   const downloads = {
     save: async ({ filename, data }) => {
@@ -67,7 +77,8 @@ if (!window.claude?.use) {
       if (sw.controller) return [];
     } catch {}
     const rows = await run('blobs', 'readonly', s => s.getAll()).catch(() => []);
-    return rows.map(r => [r.id, URL.createObjectURL(new Blob([r.buf], { type: r.type }))]);
+    const part = new Map(rows.map(r => [r.id, r.buf]));
+    return rows.filter(r => !r.id.includes('.')).map(r => [r.id, URL.createObjectURL(new Blob(r.size ? Array.from({ length: Math.ceil(r.size / r.step) }, (_, i) => part.get(`${r.id}.${i}`)) : [r.buf], { type: r.type }))]);
   })();
   window.claude = { use: async n => ({ db, assets, downloads, user: { id: async () => 'me' } })[n] || null };
 }

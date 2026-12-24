@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Paperback journal</title>
-<meta name="claude:search" content="A personal journal and diary app that looks like a paperback book. A person writes dated pages on plain paper in a choice of light and dark colours under a small daily check-in (mood, water, mental, physical and spiritual feelings, gratitude, reminders, tomorrow), sees the month charted, bookmarks pages with a ribbon, asks Claude for faith footnotes with Bible passages, practical psychology, a prayer and links back to earlier days that felt alike in a small pop-up page, keeps an editable list of what Claude has learned about the writer, adds captioned photo collages and places, sees every place on a map, searches past entries, and finds each month as its own illustrated paperback on a shelf. It opens as a two-page spread on wide and folding screens and one page on small ones, with pages that curl and turn under the finger, and covers can carry the writer's own photo. Pages save by themselves and are private to the writer.">
+<meta name="claude:search" content="A personal journal and diary app that looks like a paperback book. A person writes dated pages on plain paper in a choice of light and dark colours under a small daily check-in (mood, water, mental, physical and spiritual feelings, gratitude, reminders, tomorrow), sees the month charted, bookmarks pages with a ribbon, asks Claude for faith footnotes with Bible passages, practical psychology, a prayer and links back to earlier days that felt alike in a small pop-up page, keeps an editable list of what Claude has learned about the writer, adds captioned photo and video collages and places, sees every place on a map, searches past entries, and finds each month as its own illustrated paperback on a shelf. It opens as a two-page spread on wide and folding screens and one page on small ones, with pages that curl and turn under the finger, and covers can carry the writer's own photo. Pages save by themselves and are private to the writer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" media="print" onload="this.media='all'">
@@ -77,7 +77,9 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 #cover h1{font-size:clamp(48px,14vw,66px);line-height:1.02;font-weight:600;letter-spacing:-.025em}
 #cover .by,#cover .vol{font:500 16px/22px var(--ui);opacity:.86}
 #cover .by{margin-bottom:6px;align-self:flex-start;text-align:left;max-width:calc(100% - 64px);position:relative}#cover .by::after{content:"";position:absolute;inset:-12px -8px}#cover .vol{margin-top:10px}
-#write{margin-top:auto;align-self:stretch;max-width:380px;background:#fff8ea;color:#241a16;font-size:17px;font-weight:600;min-height:52px;padding:0 24px;border-radius:26px;transition:transform .2s cubic-bezier(.3,1.5,.6,1)}
+#start{margin-top:auto;align-self:stretch;max-width:380px;display:flex;gap:10px}
+#addnow{flex:none;width:52px;height:52px;border-radius:26px;background:#fff8ea;color:#241a16;display:grid;place-items:center}#addnow[hidden]{display:none}
+#write{flex:1;min-width:0;background:#fff8ea;color:#241a16;font-size:17px;font-weight:600;min-height:52px;padding:0 24px;border-radius:26px;transition:transform .2s cubic-bezier(.3,1.5,.6,1)}
 #write:active{transform:scale(.97)}
 #cover :focus-visible{outline-color:#fff8ea}
 @media (min-width:760px) and (min-aspect-ratio:11/10),(horizontal-viewport-segments:2){body{overflow:hidden}#home{grid-template-columns:1fr 1fr;height:100vh;height:100dvh}#cover{min-height:0;height:100%;padding:calc(var(--st) + 36px) 40px calc(var(--sb) + 34px) calc(var(--sl) + 50px)}#cover h1{font-size:clamp(56px,8.4vw,92px)}#home #inside,.flip #inside{overflow-y:auto;height:100%;padding-top:calc(var(--st) + 22px);padding-left:26px}}
@@ -89,7 +91,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <button class="by" id="by"></button>
 <h1>Journal</h1>
 <p class="vol" id="vol"></p>
-<button id="write">Write today’s page</button>
+<div id="start"><button id="write">Write today’s page</button><button id="addnow" aria-label="Add photos or videos to today’s page" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button></div>
 <button class="rnd" id="dress" aria-label="Change cover" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button>
 </section>
 
@@ -247,6 +249,12 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 .mosaic em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,10,5,.45);color:#fff;font:600 24px/1 var(--ui)}
 .photos p{font:400 14px/22px var(--ui);color:var(--soft);padding:6px 2px 0}
 .photos .gone{display:grid;place-items:center;height:100%;padding:8px;font:400 13px/18px var(--ui);color:var(--soft)}
+/* always in sight, so adding a picture never needs the hidden toolbar */
+.addm{display:none;align-items:center;gap:8px;align-self:flex-start;min-height:45px;padding:0 4px 0 0;font-size:15px;font-weight:500;color:var(--tint)}.addm svg{width:21px;height:21px;flex:none}
+.canadd .addm{display:flex}.photos:empty+.addm{margin-top:8px}
+.mosaic .play{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 9px;border-radius:13px;background:rgba(15,10,5,.62);color:#fff;font:600 13px/26px var(--ui);font-style:normal}.mosaic .play::before{content:"";border-left:9px solid;border-block:5.5px solid transparent}
+.mosaic .pct{position:absolute;inset:auto 0 8px;text-align:center;color:#fff;font:600 13px/18px var(--ui);text-shadow:0 1px 5px #000;z-index:1}
+.side.drop{box-shadow:inset 0 0 0 3px var(--tint)}
 /* place, tucked into the date block */
 .place{position:absolute;z-index:2;right:0;bottom:1px;max-width:46%;height:32px;display:flex;align-items:center;gap:4px;font-size:14px;line-height:32px;font-weight:500;color:var(--soft)}
 .place.on{color:var(--tint)}.place svg{width:17px;height:17px;flex:none}.place span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -255,7 +263,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 #view[open]{display:flex;flex-direction:column}
 #vroll{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:var(--st)}#vroll::-webkit-scrollbar{display:none}
 #vroll div{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center}
-#vroll img{width:100%;height:100%;object-fit:contain;min-height:0}
+#vroll img,#vroll video{width:100%;height:100%;object-fit:contain;min-height:0}
 #vcap{height:46px;margin:0 20px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.12);text-align:center;font:400 16px/46px var(--ui)}#vcap::placeholder{color:rgba(255,248,234,.6);opacity:1}
 #vbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px calc(var(--sr) + 16px) calc(var(--sb) + 14px) calc(var(--sl) + 16px)}#vnum{font:500 14px/44px var(--ui);opacity:.75;white-space:nowrap}
 #view button{min-height:44px;padding:0 6px;font-size:17px;font-weight:500}#vdel{color:#ff8a7a}#view :focus-visible{outline-color:#fff8ea}
@@ -368,6 +376,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <div class="lines"><label><span>Grateful for</span><textarea data-k="grateful" rows="1" maxlength="600" aria-label="Grateful for"></textarea></label><label><span>Reminders</span><textarea data-k="notes" rows="1" maxlength="600" aria-label="Reminders"></textarea></label><label><span>Tomorrow</span><textarea data-k="tomorrow" rows="1" maxlength="600" aria-label="Tomorrow"></textarea></label></div><p class="left"></p></div>
 </div>
 <div class="photos"></div>
+<button class="addm"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg><span>Add photos or videos</span></button>
 <div class="write"><textarea class="body" aria-label="Your page" autocapitalize="sentences" spellcheck="true"></textarea></div>
 <div class="mark"></div>
 </article></template>
@@ -416,10 +425,10 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 </div></dialog>
 <input type="file" id="cfile" accept="image/*" hidden>
 <div id="edge" hidden></div>
-<div id="info" role="toolbar" aria-label="Page"><p><b id="num"></b> <span id="stat" role="status"></span></p><div><button class="rnd" id="back" aria-label="Contents"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button><button class="rnd" id="prev" aria-label="Turn back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><button class="rnd" id="next" aria-label="Turn the page"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button><button class="rnd" id="mark" aria-label="Bookmark this page" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg></button><button class="rnd" id="note2" aria-label="Faith footnotes" hidden><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg></button><button class="rnd" id="snap" aria-label="Add photo" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button><button class="rnd" id="del" aria-label="Tear out this page"><svg class="i" aria-hidden="true"><use href="#i-bin"/></svg></button></div></div>
+<div id="info" role="toolbar" aria-label="Page"><p><b id="num"></b> <span id="stat" role="status"></span></p><div><button class="rnd" id="back" aria-label="Contents"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button><button class="rnd" id="prev" aria-label="Turn back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><button class="rnd" id="next" aria-label="Turn the page"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button><button class="rnd" id="mark" aria-label="Bookmark this page" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg></button><button class="rnd" id="note2" aria-label="Faith footnotes" hidden><svg class="i" aria-hidden="true"><use href="#i-foot"/></svg></button><button class="rnd" id="snap" aria-label="Add photos or videos" hidden><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></button><button class="rnd" id="del" aria-label="Tear out this page"><svg class="i" aria-hidden="true"><use href="#i-bin"/></svg></button></div></div>
 <div id="warn" role="status" hidden></div>
-<input type="file" id="file" accept="image/*" multiple hidden>
-<dialog id="view" aria-label="Photos"><div id="vroll"></div><input id="vcap" maxlength="140" placeholder="Add a caption" aria-label="Caption"><div id="vbar"><button id="vclose">Done</button><span id="vnum"></span><button id="vlead">Make main</button><button id="vdel">Remove</button></div></dialog>
+<input type="file" id="file" accept="image/*,video/*" multiple hidden>
+<dialog id="view" aria-label="Photos and videos"><div id="vroll"></div><input id="vcap" maxlength="140" placeholder="Add a caption" aria-label="Caption"><div id="vbar"><button id="vclose">Done</button><span id="vnum"></span><button id="vlead">Make main</button><button id="vdel">Remove</button></div></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script src="local.js"></script>
@@ -471,7 +480,7 @@ try{
 const wide=matchMedia('(min-width:760px) and (min-aspect-ratio:11/10),(horizontal-viewport-segments:2)');
 let view='home',act=null;
 const sides=[0,1].map(k=>{const el=$('side').content.firstElementChild.cloneNode(true),s={k,el,id:null,fresh:null,dated:false,shown:''};el.classList.add(k?'R':'L');$('page').append(el);
-  for(const c of['ear','when','dtext','title','photos','place','body','mark','card','sum','left','fold2'])s[c]=el.querySelector('.'+c);return s});
+  for(const c of['ear','when','dtext','title','photos','addm','place','body','mark','card','sum','left','fold2'])s[c]=el.querySelector('.'+c);return s});
 act=sides[0];
 
 const pclean=p=>p&&Math.abs(p.lat)<=85&&Math.abs(p.lng)<=180&&typeof p.name==='string'&&p.name.trim()?{name:p.name.trim().slice(0,60),lat:+(+p.lat).toFixed(4),lng:+(+p.lng).toFixed(4)}:null;
@@ -516,7 +525,7 @@ const K='journal-draft:';
 const keep=(id,o)=>{try{localStorage.setItem(K+id,JSON.stringify(o));localOK=true}catch{localOK=false}};
 const drop=id=>{try{localStorage.removeItem(K+id)}catch{}};
 const drafts=()=>{const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(K))o.push([k.slice(K.length),JSON.parse(localStorage.getItem(k))])}}catch{}return o};
-const clean=(id,d)=>({id,date:/^\d{4}-\d\d-\d\d$/.test(d.date)?d.date:today(),title:String(d.title||''),body:String(d.body||''),ear:!!d.ear,photos:(Array.isArray(d.photos)?d.photos:[]).filter(p=>p&&/^[\w-]+$/.test(p.id)).map(p=>({id:p.id,w:+p.w||4,h:+p.h||3,cap:String(p.cap||'')})),day:dclean(d.day),place:pclean(d.place),foot:fclean(d.foot),gist:String(d.gist||'').slice(0,200),created:+d.created||0,updated:+d.updated||0});
+const clean=(id,d)=>({id,date:/^\d{4}-\d\d-\d\d$/.test(d.date)?d.date:today(),title:String(d.title||''),body:String(d.body||''),ear:!!d.ear,photos:(Array.isArray(d.photos)?d.photos:[]).filter(p=>p&&/^[\w-]+$/.test(p.id)).map(p=>({id:p.id,w:+p.w||4,h:+p.h||3,cap:String(p.cap||''),...(/^[\w-]+$/.test(p.v||'')?{v:p.v,s:+p.s||0}:{})})),day:dclean(d.day),place:pclean(d.place),foot:fclean(d.foot),gist:String(d.gist||'').slice(0,200),created:+d.created||0,updated:+d.updated||0});
 const sorted=()=>[...E.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.created-b.created);
 
 function status(){
@@ -569,7 +578,7 @@ function home(){
     let snip=(e.title?lines:lines.slice(1)).join(' ');
     if(q){const at=e.body.toLowerCase().indexOf(q);if(at>=0)snip=(at>24?'…':'')+e.body.slice(Math.max(0,at-24),at+140).replace(/\s+/g,' ')}
     const when=fmt(e.date,wide?{month:'short',day:'numeric',year:'numeric'}:{weekday:'long'});
-    b.append(make('b',+e.date.slice(8)),make('strong',e.title||lines[0]||DAY.map(k=>e.day[k].trim()).find(Boolean)||e.photos[0]?.cap||(e.day.mood?'Feeling '+MOOD[e.day.mood].toLowerCase():'')||(e.photos.length?'Photo':'Blank page')),make('i',null,e.ear?'fold':''),make('span',when+(snip?'. '+snip.slice(0,160):'')));
+    b.append(make('b',+e.date.slice(8)),make('strong',e.title||lines[0]||DAY.map(k=>e.day[k].trim()).find(Boolean)||e.photos[0]?.cap||(e.day.mood?'Feeling '+MOOD[e.day.mood].toLowerCase():'')||(e.photos.length?(e.photos[0].v?'Video':'Photo'):'Blank page')),make('i',null,e.ear?'fold':''),make('span',when+(snip?'. '+snip.slice(0,160):'')));
     if(e.photos[0]){const m=make('img');m.loading='lazy';m.alt='';m.onerror=()=>m.remove();m.src=src(e.photos[0].id);b.append(m)}
     b.onclick=()=>go(indexOf(e.id),1);li.append(b);return li}));
   $('note').hidden=!!hits.length;
@@ -587,18 +596,20 @@ function home(){
 /* ---- photos: the page keeps ids, the pictures live in the artifact's asset store ---- */
 let store=null;const pend=new Map,torn=new Set;
 const caps=e=>e.photos.length===1?'|'+e.photos[0].cap:'';
+/* a video is a still picture (id) with the film behind it (v, s seconds) */
+const files=p=>p.v?[p.id,p.v]:[p.id],clock=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0');
 /* one to four tiles, the first one largest; the rest wait behind the last */
 function collage(all,tap,tag='button'){
   const n=Math.min(4,all.length),g=make('div',null,'mosaic m'+n),f=all[0];g.style.setProperty('--r',n===1?Math.min(1.9,Math.max(.8,f.w/f.h)):n===2?1.7:1.62);
-  all.slice(0,n).forEach((p,i)=>{const b=make(tag),m=make('img'),go=tap(p);m.alt=p.cap||'Photo';m.decoding='async';m.onerror=()=>b.replaceChildren(make('span','Can’t load this photo','gone'));m.src=p.url||src(p.id);b.append(m);
-    if(p.url){b.className='wait';if(tag==='button')b.disabled=true}else if(go){b.setAttribute('aria-label',`Open photo ${i+1} of ${all.length}`);b.onclick=go}
+  all.slice(0,n).forEach((p,i)=>{const b=make(tag),m=make('img'),go=tap(p);m.alt=p.cap||(p.v?'Video':'Photo');m.decoding='async';m.onerror=()=>b.replaceChildren(make('span',p.v?'Can’t load this video':'Can’t load this photo','gone'));m.src=p.url||src(p.id);b.append(m);if(p.v)b.append(make('i',clock(p.s),'play'));
+    if(p.url){b.className='wait';b.append(p.el=make('span',p.note||'','pct'));if(tag==='button')b.disabled=true}else if(go){b.setAttribute('aria-label',`${p.v?'Play video':'Open photo'} ${i+1} of ${all.length}`);b.onclick=go}
     if(i===3&&all.length>4)b.append(make('em','+'+(all.length-3)));g.append(b)});return g;
 }
 function prints(s){
   const e=entry(s);if(!e)return;const wait=pend.get(s.id)||[];
   const key=[s.id,...e.photos.map(p=>p.id),...wait.map(p=>p.url)].join()+caps(e);
   if(key!==s.shown+caps(e)){s.shown=key.slice(0,key.length-caps(e).length);const all=[...e.photos,...wait];s.photos.replaceChildren(...(all.length?[collage(all,p=>p.url?null:()=>lookAt(p.id,s.id))]:[]),...(all.length===1&&e.photos[0]?.cap?[make('p',e.photos[0].cap)]:[]))}
-  settle(s);
+  s.addm.lastChild.textContent=e.photos.length||wait.length?'Add more':'Add photos or videos';settle(s);
 }
 /* keep the writing on the grid whatever height the prints are */
 function settle(s){const b=s.photos;b.style.paddingBottom='15px';const h=b.offsetHeight;if(h)b.style.paddingBottom=15+(Math.ceil(h/15)*15-h)+'px'}
@@ -607,16 +618,16 @@ let looking=null,lookPage=null;
 /* swipe through every photo on the page */
 function lookAt(id,page){
   const e=E.get(page);if(!e)return;looking=id;lookPage=page;info(false);
-  $('vroll').replaceChildren(...e.photos.map(p=>{const d=make('div'),m=make('img');m.alt=p.cap||'Photo';m.src=src(p.id);d.append(m);return d}));
-  if(!$('view').open)$('view').showModal();const i=Math.max(0,e.photos.findIndex(p=>p.id===id));$('vroll').scrollTo({left:i*$('vroll').clientWidth,behavior:'instant'});vshow(i);
+  $('vroll').replaceChildren(...e.photos.map(p=>{const d=make('div'),m=make(p.v?'video':'img');if(p.v){m.controls=m.playsInline=true;m.preload='metadata';m.poster=src(p.id);m.src=src(p.v);m.setAttribute('aria-label',p.cap||'Video')}else{m.alt=p.cap||'Photo';m.src=src(p.id)}d.append(m);return d}));
+  if(!$('view').open)$('view').showModal();const i=Math.max(0,e.photos.findIndex(p=>p.id===id));$('vroll').scrollTo({left:i*$('vroll').clientWidth,behavior:'instant'});vshow(i);if(e.photos[i]?.v)$('vroll').children[i].firstChild.play().catch(()=>{});
 }
 const vat=()=>Math.round($('vroll').scrollLeft/Math.max(1,$('vroll').clientWidth));
-function vshow(i){const e=E.get(lookPage),p=e?.photos[i];if(!p)return;looking=p.id;if(document.activeElement!==$('vcap')||$('vcap').dataset.p!==p.id)$('vcap').value=p.cap;$('vcap').dataset.p=p.id;$('vnum').textContent=e.photos.length>1?`${i+1} of ${e.photos.length}`:'';$('vlead').hidden=!i;$('vdel').hidden=!store}
+function vshow(i){const e=E.get(lookPage),p=e?.photos[i];if(!p)return;if(looking!==p.id)$('vroll').querySelectorAll('video').forEach((v,j)=>v.closest('div')!==$('vroll').children[i]&&v.pause());looking=p.id;if(document.activeElement!==$('vcap')||$('vcap').dataset.p!==p.id)$('vcap').value=p.cap;$('vcap').dataset.p=p.id;$('vnum').textContent=e.photos.length>1?`${i+1} of ${e.photos.length}`:'';$('vlead').hidden=!i;$('vdel').hidden=!store}
 $('vroll').addEventListener('scroll',()=>vshow(vat()),{passive:true});
 $('view').onkeydown=x=>{if(x.target===$('vcap'))return;const d={ArrowLeft:-1,ArrowRight:1}[x.key];if(d){x.preventDefault();$('vroll').scrollTo({left:(vat()+d)*$('vroll').clientWidth,behavior:calm.matches?'instant':'smooth'})}};
 $('vcap').oninput=()=>{const e=E.get(lookPage),p=e?.photos.find(p=>p.id===$('vcap').dataset.p);if(p){p.cap=$('vcap').value;touch(lookPage)}};
 $('vlead').onclick=()=>{const e=E.get(lookPage),i=e?e.photos.findIndex(p=>p.id===looking):-1;if(i<1)return;e.photos.unshift(...e.photos.splice(i,1));touch(lookPage,true);lookAt(looking,lookPage)};
-$('view').addEventListener('close',()=>refresh(lookPage));
+$('view').addEventListener('close',()=>{$('vroll').querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});$('vroll').replaceChildren();refresh(lookPage)});
 $('vclose').onclick=()=>$('view').close();
 /* shrink on the device, which also drops the location and camera data */
 async function shrink(file){
@@ -627,19 +638,43 @@ async function shrink(file){
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!blob)throw 0;return{blob,w:c.width,h:c.height}}
   finally{URL.revokeObjectURL(url)}
 }
+/* the first clear picture of a video, for its tile */
+async function frame(file){
+  const url=URL.createObjectURL(file),v=document.createElement('video'),on=(n,ms)=>new Promise((ok,no)=>{v.addEventListener(n,ok,{once:true});v.addEventListener('error',no,{once:true});setTimeout(no,ms)});
+  try{
+    v.muted=v.playsInline=true;v.preload='auto';const ready=on('loadedmetadata',15000);v.src=url;v.load();await ready;
+    const W=v.videoWidth,H=v.videoHeight,k=Math.min(1,1400/Math.max(W,H,1)),c=document.createElement('canvas');if(!W)throw 0;c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.fillStyle='#2a211c';x.fillRect(0,0,c.width,c.height);
+    /* iPhones decode nothing until a video has started, so nudge it */
+    try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,1500))])}catch{}v.pause();
+    try{const there=on('seeked',4000);v.currentTime=Math.min(.4,(v.duration||1)/3);await there;x.drawImage(v,0,0,c.width,c.height)}catch{}
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));if(!blob)throw 0;return{blob,w:c.width,h:c.height,s:isFinite(v.duration)?v.duration:0};
+  }finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(url)}
+}
+/* Claude takes files up to 32 MB; on this device the limit only keeps backups manageable */
+const VMAX=(window.LOCAL?150:31)*1048576;
+const mp4=async(f,note)=>(await import(new URL('video.js',document.baseURI).href)).fitVideo(f,VMAX,note);
+const film=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name||'');
+async function send(blob,type){
+  for(let n=0;;n++)try{return(await store.upload(blob,{type})).id}catch(x){if(n||x?.code!=='store_unavailable')throw x;await new Promise(r=>setTimeout(r,1500))}
+}
 async function tape(file,id,page){
-  let s;try{s=await shrink(file)}catch{return say('That file couldn’t be read as a photo')}
-  const url=URL.createObjectURL(s.blob),w={url,w:s.w,h:s.h};
+  const mv=film(file);let s;try{s=await(mv?frame:shrink)(file)}catch{return say(mv?'That video can’t be opened on this device':'That file couldn’t be read as a photo')}
+  const url=URL.createObjectURL(s.blob),w={url,w:s.w,h:s.h,note:mv?'Getting it ready':''},note=t=>{w.note=t;if(w.el)w.el.textContent=t};
   pend.set(id,[...(pend.get(id)||[]),w]);refresh(id);
-  let up=null,err=null;
-  for(let n=0;n<2&&!up;n++){try{up=await store.upload(s.blob,{type:'image/jpeg'})}catch(x){err=x;if(x?.code!=='store_unavailable')break;await new Promise(r=>setTimeout(r,1500))}}
+  const up=[];let err=null;
+  try{
+    let clip=null;if(mv){clip=await mp4(file,p=>note(`Getting it ready ${Math.round(p*100)}%`));note('Saving')}
+    up.push(await send(s.blob,'image/jpeg'));if(clip){up.push(await send(clip,clip.type));if(window.LOCAL&&!navigator.serviceWorker?.controller)local.set(up[1],URL.createObjectURL(clip))}
+  }catch(x){err=x||{}}
   pend.set(id,pend.get(id).filter(x=>x!==w));
-  if(up&&!torn.has(id)){
-    local.set(up.id,url);
+  if(!err&&!torn.has(id)){
+    local.set(up[0],url);
     if(!E.has(id)){E.set(id,page);sides.forEach(s=>{if(s.fresh===page)s.fresh=null})}
-    E.get(id).photos.push({id:up.id,w:s.w,h:s.h,cap:''});touch(id,true);
-  }else if(up)store.delete(up.id).catch(()=>{});
-  else say(err?.code==='quota_or_state'?'No room left for photos':'The photo didn’t upload. Try it again');
+    E.get(id).photos.push({id:up[0],w:s.w,h:s.h,cap:'',...(mv?{v:up[1],s:Math.round(s.s*10)/10}:{})});touch(id,true);
+  }else{
+    up.forEach(i=>store.delete(i).catch(()=>{}));const it=mv?'video':'photo';
+    if(err)say(err.code==='quota_or_state'?`No room left for this ${it}`:err.code==='too_long'?'That video is too long to keep here. Trim it in Photos, then add it again':err.code==='unsupported_type'&&err.message?err.message:mv&&!up.length?'That video couldn’t be made ready on this device':`The ${it} didn’t save. Try it again`);
+  }
   refresh(id);
 }
 /* ---- asking for footnotes ---- */
@@ -976,11 +1011,13 @@ let saver=null;
 async function backup(){
   const b=$('backup');b.disabled=true;b.textContent='Backing up…';let missed=0;
   try{
-    flush();const all=sorted(),ids=new Set([...all.flatMap(e=>e.photos.map(p=>p.id)),...Object.values(covers).map(c=>c.photo).filter(Boolean)]),out=['[\n'+JSON.stringify({k:'journal',v:1,made:new Date().toISOString(),pages:all.length,photos:ids.size})];
+    flush();const all=sorted(),clips=new Set(all.flatMap(e=>e.photos.map(p=>p.v).filter(Boolean))),ids=new Set([...all.flatMap(e=>e.photos.map(p=>p.id)),...Object.values(covers).map(c=>c.photo).filter(Boolean)]),out=['[\n'+JSON.stringify({k:'journal',v:1,made:new Date().toISOString(),pages:all.length,photos:ids.size})];
     all.forEach(e=>out.push(',\n'+JSON.stringify({k:'page',e})));out.push(',\n'+JSON.stringify({k:'covers',covers}),',\n'+JSON.stringify({k:'look',look}));if(meReady)out.push(',\n'+JSON.stringify({k:'me',me}));
     for(const id of ids){try{const r=await fetch(src(id));if(!r.ok)throw 0;const x=await r.blob();out.push(new Blob([',\n{"k":"photo","id":'+JSON.stringify(id)+',"type":'+JSON.stringify(x.type||'image/jpeg')+',"data":"',await b64(x),'"}']))}catch{missed++}}
+    /* videos go in pieces, so a long one never has to fit in memory at once */
+    for(const id of clips){const had=out.length;try{const r=await fetch(src(id));if(!r.ok)throw 0;const x=await r.blob(),step=3145728;for(let a=0;a<x.size;a+=step)out.push(new Blob([',\n{"k":"clip","id":'+JSON.stringify(id)+',"type":'+JSON.stringify(x.type||'video/mp4')+',"data":"',await b64(x.slice(a,a+step)),'"}']))}catch{out.length=had;missed++}}
     out.push('\n]\n');const file=new Blob(out,{type:'application/json'}),name=`Journal backup ${today()}.json`;
-    const done=()=>{try{localStorage.setItem('journal-backup',Date.now())}catch{}say(missed?`Backed up, but ${missed} ${missed===1?'photo':'photos'} couldn’t be read`:'Backed up');home()};
+    const done=()=>{try{localStorage.setItem('journal-backup',Date.now())}catch{}say(missed?`Backed up, but ${missed} ${missed===1?'photo or video':'photos or videos'} couldn’t be read`:'Backed up');home()};
     try{await saver.save({filename:name,data:file});done()}
     catch(x){if(x?.code==='needs_tap')say('Your backup is ready',()=>saver.save({filename:name,data:file}).then(done).catch(()=>{}),null,'Save it');else if(x?.code!=='declined')say('The backup couldn’t be saved here')}
   }catch{say('The backup didn’t finish. Try again')}
@@ -989,17 +1026,21 @@ async function backup(){
 async function restore(file){
   const b=$('restore');b.disabled=true;b.textContent='Restoring…';let n=0,lost=0;
   try{
-    const lines=(await file.text()).split('\n').map(l=>l.replace(/,$/,'')).filter(l=>l.startsWith('{')),head=JSON.parse(lines[0]);if(head.k!=='journal')throw 0;
-    const pics=new Map,rows=[];for(const l of lines.slice(1)){const o=JSON.parse(l);if(o.k==='photo')pics.set(o.id,o);else rows.push(o)}
-    const moved=new Map,bring=async id=>{if(moved.has(id))return moved.get(id);const p=pics.get(id);let to=null;if(p&&store)try{const bin=atob(p.data),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);const blob=new Blob([u],{type:p.type});to=(await store.upload(blob,{type:p.type,id})).id;local.set(to,URL.createObjectURL(blob))}catch{}if(!to)lost++;moved.set(id,to);return to};
+/* note where each picture sits in the file and read it only when its turn comes */
+    const pics=new Map,rows=[],text=(a,b)=>file.slice(a,b).text(),row=async(a,b)=>JSON.parse((await text(a,b)).replace(/,$/,''));
+    const line=async(a,b)=>{const top=await text(a,Math.min(b,a+160));if(top[0]!=='{')return;const m=top.match(/^\{"k":"(?:photo|clip)","id":"([\w-]+)"/);if(m)pics.set(m[1],[...(pics.get(m[1])||[]),[a,b]]);else{const o=await row(a,b);if(!rows.length&&o.k!=='journal')throw 0;rows.push(o)}};
+    let from=0;for(let at=0;at<file.size;at+=4194304){const u=new Uint8Array(await file.slice(at,at+4194304).arrayBuffer());for(let i=0,j;(j=u.indexOf(10,i))>=0;i=j+1){await line(from,at+j);from=at+j+1}}
+    if(from<file.size)await line(from,file.size);if(!rows.length)throw 0;
+    const moved=new Map,bring=async id=>{if(moved.has(id))return moved.get(id);const at=pics.get(id);let to=null;if(at&&store)try{const bits=[];let type='';for(const[a,b]of at){const o=await row(a,b),bin=atob(o.data),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);bits.push(new Blob([u]));type=o.type}
+      let blob=new Blob(bits,{type});if(/^video/.test(type)&&!window.LOCAL&&(blob.size>VMAX||!/mp4|webm/.test(type)))blob=await mp4(blob);to=(await store.upload(blob,{type:blob.type,id})).id;if(!/^video/.test(type)||window.LOCAL&&!navigator.serviceWorker?.controller)local.set(to,URL.createObjectURL(blob))}catch{}if(!to)lost++;moved.set(id,to);return to};
     for(const o of rows){
       if(o.k==='page'&&typeof o.e?.id==='string'){const e=clean(o.e.id,o.e),have=E.get(e.id);if(have&&have.updated>=e.updated)continue; /* the newer copy always wins */
-        const ph=[];for(const p of e.photos){const id=have?.photos.some(q=>q.id===p.id)?p.id:await bring(p.id);if(id)ph.push({...p,id})}e.photos=ph;E.set(e.id,e);keep(e.id,e);dirty.add(e.id);n++}
+        const ph=[];for(const p of e.photos){const old=have?.photos.some(q=>q.id===p.id),id=old?p.id:await bring(p.id);if(!id)continue;const n={...p,id};if(p.v&&!old){const v=await bring(p.v);if(v)n.v=v;else{delete n.v;delete n.s}}ph.push(n)}e.photos=ph;E.set(e.id,e);keep(e.id,e);dirty.add(e.id);n++}
       else if(o.k==='covers'){for(const[k,v]of Object.entries(o.covers||{})){if(covers[k]||!/^(all|\d{4}-\d\d)$/.test(k))continue;const c=cclean(v);if(c.photo){c.photo=await bring(c.photo);if(!c.photo)continue}covers={...covers,[k]:c};await ccol?.doc(k).set(c)}cache()}
       else if(o.k==='look'){if(!look.name&&o.look?.name)dye({name:o.look.name})}
       else if(o.k==='me'&&meReady&&!me.notes.length){me=mclean(o.me);me.auto=false;await saveMe()}
     }
-    flush();say((n?`Restored ${n} ${n===1?'page':'pages'}`:'Everything in that file is already here')+(lost?`. ${lost} ${lost===1?'photo was':'photos were'} missing`:''));
+    flush();say((n?`Restored ${n} ${n===1?'page':'pages'}`:'Everything in that file is already here')+(lost?`. ${lost} ${lost===1?'photo or video was':'photos or videos were'} missing`:''));
   }catch{say('That doesn’t look like a journal backup')}
   b.disabled=false;b.textContent='Restore';home();
 }
@@ -1080,10 +1121,22 @@ $('cyes').onclick=async()=>{
 const dressable=()=>$('dress').hidden=!(store&&ccol);
 
 let picking=null;
-$('file').onchange=async()=>{const fs=[...$('file').files],{id,page}=picking||{};$('file').value='';if(!page)return;let spot=null;for(const f of fs){spot=spot||await gps(f).catch(()=>null);await tape(f,id,page)}
+$('file').onchange=()=>{const fs=[...$('file').files],p=picking;$('file').value='';if(p&&fs.length)p.today?addToday(fs):add(fs,p.id,p.page)};
+/* straight from the cover: open today's page, starting one if there is none */
+function addToday(fs){let e=sorted().filter(e=>e.date===today()).pop();if(!e){e=newPage();E.set(e.id,e);touch(e.id,true)}go(indexOf(e.id),1);add(fs,e.id,e)}
+const pick=p=>{picking=p;$('file').click()},media=d=>[...(d?.files||[])].filter(f=>/^image\//.test(f.type)||film(f));
+$('addnow').onclick=()=>pick({today:true});
+sides.forEach(s=>s.addm.onclick=()=>{const e=entry(s);if(e)pick({id:s.id,page:e})});
+/* pictures can also be pasted, or dragged in from Photos beside the journal */
+addEventListener('paste',x=>{const fs=media(x.clipboardData);if(!fs.length||!store||view!=='book'||document.querySelector('dialog[open]'))return;const s=sides.find(s=>s.el.contains(document.activeElement))||act,e=s&&entry(s);if(e){x.preventDefault();add(fs,s.id,e)}});
+const over=x=>{const s=sides.find(s=>s.el.contains(x.target));sides.forEach(o=>o.el.classList.toggle('drop',o===s&&x.type==='dragover'));return s};
+addEventListener('dragover',x=>{if(store&&[...x.dataTransfer.types].includes('Files')){x.preventDefault();over(x)}});
+addEventListener('dragleave',over);
+addEventListener('drop',x=>{if(!store||![...x.dataTransfer.types].includes('Files'))return;x.preventDefault();const s=over(x),fs=media(x.dataTransfer);if(!fs.length)return;if(view==='home')return addToday(fs);const e=s&&entry(s);if(e)add(fs,s.id,e)});
+async function add(fs,id,page){let spot=null;for(const f of fs){if(!film(f))spot=spot||await gps(f).catch(()=>null);await tape(f,id,page)}
   const e=E.get(id);if(!spot||!e||e.place)return;const t=await nearest(spot).catch(()=>null),name=t?townName(t):'Photo location';
   say('Taken near '+name,()=>{const x=E.get(id);if(x&&!x.place){x.place=pclean({name,...spot});touch(id,true);refresh(id)}},null,'Add place')};
-async function camera(){try{store=await window.claude?.use?.('assets')||null}catch{}status();dressable()}
+async function camera(){try{store=await window.claude?.use?.('assets')||null}catch{}document.documentElement.classList.toggle('canadd',!!store);$('addnow').hidden=!store;status();dressable()}
 
 /* ---- the open book: one side on a small screen, two facing sides on a wide or unfolded one ---- */
 const PROMPTS=['What happened today that you want to keep?','What was the best ten minutes of today?','Who did you talk to, and what stuck?','What is taking up the most room in your head?','What did you get done that nobody saw?','What would you do differently if today ran again?','What made you laugh?','What are you looking forward to?'];
@@ -1171,14 +1224,14 @@ const flag=s=>{if(s.fresh){s.fresh.ear=!s.fresh.ear;meta(s)}else edit(s,e=>e.ear
 $('back').onclick=()=>go(-1,-1);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('mark').onclick=()=>{flag(act);info(true)};
-$('snap').onclick=()=>{picking={id:act.id,page:entry(act)};$('file').click()};
+$('snap').onclick=()=>pick({id:act.id,page:entry(act)});
 $('del').onclick=()=>{const e=E.get(act.id);if(!e)return;const at=indexOf(e.id);vol=e.date.slice(0,7);torn.add(e.id);E.delete(e.id);touch(e.id,true);info(false);
   E.size?showAt(Math.min(at,E.size-1)):goHome();
-  say('Page torn out',()=>{torn.delete(e.id);E.set(e.id,e);touch(e.id,true);view==='home'?home():showAt(indexOf(e.id))},()=>bin(e.photos.map(p=>p.id),e.id))};
+  say('Page torn out',()=>{torn.delete(e.id);E.set(e.id,e);touch(e.id,true);view==='home'?home():showAt(indexOf(e.id))},()=>bin(e.photos.flatMap(files),e.id))};
 /* tap the paper to bring the overlay up, tap bare paper again to send it away */
 let dragged=0;
 $('page').addEventListener('click',x=>{
-  if(x.timeStamp-dragged<350||x.target.closest('figure,.mosaic,.date,.place,.ear,.mark button,.card'))return;
+  if(x.timeStamp-dragged<350||x.target.closest('figure,.mosaic,.addm,.date,.place,.ear,.mark button,.card'))return;
   const s=sides.find(s=>s.el.contains(x.target)),text=/INPUT|TEXTAREA/.test(x.target.tagName);
   if(s&&s.id)info(text||s!==act||!$('info').classList.contains('on'),s)});
 $('page').addEventListener('pointermove',x=>{if(x.pointerType==='mouse'&&!$('info').classList.contains('on')&&Math.abs(x.movementX)+Math.abs(x.movementY)>6&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))info(true,sides.find(s=>s.el.contains(x.target)))});
@@ -1317,7 +1370,7 @@ const bin=(ids,page)=>{if(store&&!dirty.has(page)&&!busy.has(page))ids.forEach(i
 $('undo').onclick=()=>{clearTimeout(tt);const l=last;last=null;$('toast').hidden=true;l?.undo?.()};
 $('vdel').onclick=()=>{const e=E.get(lookPage),i=e?e.photos.findIndex(p=>p.id===looking):-1;$('view').close();if(i<0)return;const id=e.id,p=e.photos[i];
   e.photos.splice(i,1);touch(id,true);refresh(id);
-  say('Photo removed',()=>{const x=E.get(id);if(!x)return;x.photos.splice(i,0,p);touch(id,true);refresh(id)},()=>bin([p.id],id))};
+  say(p.v?'Video removed':'Photo removed',()=>{const x=E.get(id);if(!x)return;x.photos.splice(i,0,p);touch(id,true);refresh(id)},()=>bin(files(p),id))};
 $('q').oninput=home;
 $('ears').onclick=()=>{onlyEars=!onlyEars;$('ears').setAttribute('aria-pressed',onlyEars);home()};
 addEventListener('pagehide',flush);
@@ -1359,7 +1412,7 @@ async function copies(){
   let d=null;try{d=await window.claude?.use?.('downloads')}catch{}
   if(!d)return;saver=d;$('copy').hidden=$('backup').hidden=$('restore').hidden=false;
   $('copy').onclick=async()=>{const o=sorted();if(!o.length)return;
-    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n[Photo'+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
+    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n['+(p.v?'Video':'Photo')+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
     try{await d.save({filename:`Journal ${today()}.md`,data:txt})}catch(x){if(x?.code!=='declined')$('sync').textContent='The copy couldn’t be saved here. Try again in a browser.'}};
 }
 for(const[id,d]of drafts()){dirty.add(id);if(!d.del)E.set(id,clean(id,d))}
