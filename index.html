@@ -237,6 +237,8 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 .card label span{display:block;font:500 13px/18px var(--ui);color:var(--tint)}.boxes span{text-align:center}
 .card textarea{display:block;width:100%;font:400 16px/20px var(--serif);resize:none;overflow:hidden;outline:0;touch-action:pan-y}
 .boxes textarea{min-height:40px}
+.boxes.body3{padding-top:0}.body3 input{display:block;width:100%;height:24px;font:400 17px/24px var(--serif);text-align:center;outline:0;font-variant-numeric:lining-nums}.body3 textarea{min-height:24px;line-height:24px;text-align:center}
+.card .hfill{display:flex;align-items:center;gap:6px;height:36px;margin:-2px 0 2px;font:500 14px/36px var(--ui);color:var(--tint)}.card .hfill[hidden]{display:none}.hfill svg{width:17px;height:17px}
 .lines label{display:grid;grid-template-columns:82px 1fr;align-items:baseline;border-bottom:1px solid var(--rule);padding:5px 0 4px;cursor:text}
 .lines textarea{min-height:20px}
 .card label:focus-within{border-color:var(--tint)}
@@ -267,8 +269,8 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 .pdate{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px}.pdate input{height:44px;font:400 17px/44px var(--ui)}
 #pmsg,#sfmsg{color:var(--soft);font-size:14px;line-height:20px;text-align:center;min-height:20px}#safe .lead{color:var(--soft);font-size:14px;line-height:20px;padding-top:10px}
 #plist{list-style:none;padding:0}#plist li+li{border-top:1px solid var(--rule)}#plist button{display:block;width:100%;padding:13px 2px;text-align:left;font:400 18px/26px var(--serif);overflow-wrap:break-word}#plist small{display:block;font:400 14px/20px var(--ui);color:var(--soft)}#plist em{display:block;font-style:normal;font-size:16px;line-height:23px;color:var(--tint)}#pnone{color:var(--soft);padding:22px 8px;text-align:center}#pnone:empty{display:none}
-#link .lead{color:var(--soft);font-size:15px;line-height:21px;padding:4px 0 8px}#link ol{padding:0 0 6px 22px;font-size:16px;line-height:23px}#link li{padding:3px 0}#link a{color:var(--tint);font-weight:600}
-#lnkey{display:block;width:100%;height:50px;margin-top:8px;padding:0 14px;border-radius:14px;background:var(--paper);font:400 16px/50px var(--ui);-webkit-text-security:disc}#lnmsg{color:var(--soft);font-size:15px;line-height:21px;text-align:center;min-height:21px;padding:6px 0}#link .seg button{font-size:14px}
+#link .lead,#health .lead{color:var(--soft);font-size:15px;line-height:21px;padding:4px 0 8px}#link ol,#health ol{padding:0 0 6px 22px;font-size:16px;line-height:23px}#link li,#health li{padding:3px 0}#link a{color:var(--tint);font-weight:600}
+#lnkey{display:block;width:100%;height:50px;margin-top:8px;padding:0 14px;border-radius:14px;background:var(--paper);font:400 16px/50px var(--ui);-webkit-text-security:disc}#htmsg:empty{display:none}#htmsg{font-weight:600;font-size:15px;line-height:21px;padding:2px 0 8px}#lnmsg{color:var(--soft);font-size:15px;line-height:21px;text-align:center;min-height:21px;padding:6px 0}#link .seg button{font-size:14px}
 /* the lock covers everything, and so does leaving the app, so nothing shows in the app switcher */
 .locked #home,.locked #page,.locked #info,.veil body{visibility:hidden}
 #lock{border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--c);color:#fff8ea;visibility:visible;overflow-y:auto}#lock[open]{display:grid;place-items:center}#lock::backdrop{background:var(--c)}
@@ -403,6 +405,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <div class="card" role="group" aria-label="Daily check-in">
 <div class="row"><button class="sum"></button><div class="moods" role="group" aria-label="Mood of the day"><button data-m="1" aria-label="Rough" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 10.200v.1M15 10.200v.1" stroke-width="2.200"/><path d="M8 16.500q4-4.500 8 0M7.300 8.200l2.500 1.300M16.700 8.200l-2.500 1.300"/></svg></button><button data-m="2" aria-label="Low" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 10.200v.1M15 10.200v.1" stroke-width="2.200"/><path d="M8.300 15.800q3.700-2.600 7.400 0"/></svg></button><button data-m="3" aria-label="Okay" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 10.200v.1M15 10.200v.1" stroke-width="2.200"/><path d="M8.500 15h7"/></svg></button><button data-m="4" aria-label="Good" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 10.200v.1M15 10.200v.1" stroke-width="2.200"/><path d="M8.300 14.200q3.700 3.200 7.400 0"/></svg></button><button data-m="5" aria-label="Great" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 10.200v.1M15 10.200v.1" stroke-width="2.200"/><path d="M7.500 13.300h9q-.7 4.500-4.500 4.500t-4.500-4.500z"/></svg></button></div><div class="water" role="group" aria-label="Water"><button data-w="1" aria-label="1 glass of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="2" aria-label="2 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="3" aria-label="3 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="4" aria-label="4 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="5" aria-label="5 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="6" aria-label="6 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="7" aria-label="7 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button><button data-w="8" aria-label="8 glasses of water"><svg viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.500C9 5 12.500 9 12.500 12.800a5.500 5.500 0 0 1-11 0C1.500 9 5 5 7 1.500z"/></svg></button></div><button class="fold2" aria-label="Fold the check-in" aria-expanded="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <div class="more"><div class="boxes"><label><span>Mental</span><textarea data-k="mental" rows="1" maxlength="600" aria-label="Mental"></textarea></label><label><span>Physical</span><textarea data-k="physical" rows="1" maxlength="600" aria-label="Physical"></textarea></label><label><span>Spiritual</span><textarea data-k="spiritual" rows="1" maxlength="600" aria-label="Spiritual"></textarea></label></div>
+<div class="boxes body3"><label><span>Weight, lb</span><input data-n="weight" inputmode="decimal" maxlength="6" autocomplete="off" aria-label="Weight in pounds"></label><label><span>Miles</span><input data-n="miles" inputmode="decimal" maxlength="6" autocomplete="off" aria-label="Miles run or walked"></label><label><span>Exercise</span><textarea data-k="exercise" rows="1" maxlength="600" aria-label="Exercise done"></textarea></label></div><button class="hfill" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg>Fill from Health</button>
 <div class="lines"><label><span>Grateful for</span><textarea data-k="grateful" rows="1" maxlength="600" aria-label="Grateful for"></textarea></label><label><span>Reminders</span><textarea data-k="notes" rows="1" maxlength="600" aria-label="Reminders"></textarea></label><label><span>Tomorrow</span><textarea data-k="tomorrow" rows="1" maxlength="600" aria-label="Tomorrow"></textarea></label></div><p class="left"></p></div>
 </div>
 <div class="photos"></div>
@@ -474,6 +477,14 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <button class="big quiet" id="lnknow">What Claude remembers</button><button class="big quiet" id="lnno">Disconnect</button></div>
 <p id="lnmsg" role="status"></p>
 <p class="lead">When you tap Add faith footnotes, that page, a few earlier pages and what Claude remembers about you go to Claude. Nothing is sent otherwise unless you turn on Learn as I write. The key stays on this device and is never in a backup file.</p>
+</div></dialog>
+<dialog id="health" class="sheet" aria-labelledby="httitle"><div class="in">
+<header><span></span><b id="httitle">Apple Health</b><button id="htyes">Done</button></header>
+<p id="htmsg" role="status"></p>
+<p class="lead">A web app can’t read Health by itself, but a shortcut can hand it today’s numbers. Make this once in the Shortcuts app and name it Journal Health:</p>
+<ol><li><b>Find Health Samples:</b> Type is Weight. Sort by Start Date, latest first, limit 1.</li><li><b>Find Health Samples:</b> Type is Walking + Running Distance, Start Date is today, group by Day.</li><li><b>Find Health Samples:</b> Type is Exercise Minutes, Start Date is today, group by Day.</li><li><b>Text:</b> three lines, each a word and then the result of that step:<br><i>weight</i> and step 1<br><i>miles</i> and step 2<br><i>exercise</i> and step 3</li><li><b>Copy to Clipboard.</b></li></ol>
+<p class="lead">Each day, run the shortcut, come back to today’s page and tap Fill from Health. If iOS asks, tap Paste. Check the first few against the Health app.</p>
+<button class="big" id="htgo">Paste from Health</button>
 </div></dialog>
 <dialog id="lock" aria-labelledby="lktitle"><div>
 <b id="lktitle"></b><p id="lksub" role="status"></p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -551,10 +562,11 @@ act=sides[0];
 
 const pclean=p=>p&&Math.abs(p.lat)<=85&&Math.abs(p.lng)<=180&&typeof p.name==='string'&&p.name.trim()?{name:p.name.trim().slice(0,60),lat:+(+p.lat).toFixed(4),lng:+(+p.lng).toFixed(4)}:null;
 /* ---- daily check-in ---- */
-const DAY=['mental','physical','spiritual','grateful','notes','tomorrow'],DAYN={mental:'Mental',physical:'Physical',spiritual:'Spiritual',grateful:'Grateful for',notes:'Reminders',tomorrow:'For tomorrow'},MOOD=['','Rough','Low','Okay','Good','Great'];
-const dclean=d=>{const o={mood:Math.min(5,Math.max(0,d?.mood|0)),water:Math.min(8,Math.max(0,d?.water|0))};DAY.forEach(k=>o[k]=String(d?.[k]||'').slice(0,600));return o};
+const DAY=['mental','physical','spiritual','grateful','notes','tomorrow','exercise'],DAYN={mental:'Mental',physical:'Physical',spiritual:'Spiritual',grateful:'Grateful for',notes:'Reminders',tomorrow:'For tomorrow',exercise:'Exercise'},MOOD=['','Rough','Low','Okay','Good','Great'];
+const amount=(v,max)=>{const n=Math.round(parseFloat(String(v??'').replace(',','.'))*100)/100;return n>0&&n<=max?n:0};
+const dclean=d=>{const o={mood:Math.min(5,Math.max(0,d?.mood|0)),water:Math.min(8,Math.max(0,d?.water|0)),weight:amount(d?.weight,1500),miles:amount(d?.miles,500)};DAY.forEach(k=>o[k]=String(d?.[k]||'').slice(0,600));return o};
 const dayWords=d=>DAY.filter(k=>d[k].trim()).map(k=>DAYN[k]+': '+d[k].trim()).join('\n');
-const dayText=d=>[d.mood?`Mood: ${MOOD[d.mood].toLowerCase()} (${d.mood} of 5)`:'',d.water?`Water: ${d.water} of 8 glasses`:'',dayWords(d)].filter(Boolean).join('\n');
+const dayText=d=>[d.mood?`Mood: ${MOOD[d.mood].toLowerCase()} (${d.mood} of 5)`:'',d.water?`Water: ${d.water} of 8 glasses`:'',d.miles?`Miles run or walked: ${d.miles}`:'',dayWords(d)].filter(Boolean).join('\n');
 /* everything on a page, for searching and for Claude */
 const said=e=>[e.place?'Place: '+e.place.name:'',dayText(e.day),e.body].filter(x=>x.trim()).join('\n\n');
 const wrote=e=>(dayWords(e.day)+' '+e.body).trim().length;
@@ -620,9 +632,10 @@ function touch(id,now){
 
 /* ---- home ---- */
 /* the month at a glance: a mood dot for each day, with that day's water under it */
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function month(all){
-  const m={},days=new Date(+vol.slice(0,4),+vol.slice(5,7),0).getDate();all.filter(e=>e.date.startsWith(vol)).forEach(e=>{const d=+e.date.slice(8);m[d]={mood:e.day.mood||m[d]?.mood||0,water:e.day.water||m[d]?.water||0}});
-  const v=Object.values(m),mo=v.filter(x=>x.mood),wa=v.filter(x=>x.water),el=$('month');if(!mo.length&&!wa.length)return el.replaceChildren();
+  const m={},days=new Date(+vol.slice(0,4),+vol.slice(5,7),0).getDate();all.filter(e=>e.date.startsWith(vol)).forEach(e=>{const d=+e.date.slice(8);m[d]={mood:e.day.mood||m[d]?.mood||0,water:e.day.water||m[d]?.water||0,weight:e.day.weight||m[d]?.weight||0,miles:(m[d]?.miles||0)+e.day.miles,ex:!!(m[d]?.ex||e.day.miles||e.day.exercise.trim())}});
+  const v=Object.values(m),mo=v.filter(x=>x.mood),wa=v.filter(x=>x.water),mi=v.filter(x=>x.miles),we=Object.entries(m).filter(([,x])=>x.weight).map(([d,x])=>[+d,x.weight]),ex=v.filter(x=>x.ex),el=$('month');if(!mo.length&&!wa.length&&!we.length&&!ex.length)return el.replaceChildren();
   const X=d=>38+(d-1)*(296/(days-1)),avg=(l,k)=>l.reduce((n,x)=>n+x[k],0)/l.length;let g='',last=null;
   for(let i=1;i<=5;i++)g+=`<path d="M34 ${70-i*12}H338" stroke="var(--rule)" stroke-width=".5"/>`;
   g+='<text x="0" y="13">Great</text><text x="0" y="61">Rough</text><text x="0" y="89">Water</text>';
@@ -630,7 +643,14 @@ function month(all){
     if(x?.water)dots+=`<rect x="${X(d)-2.6}" y="${92-x.water*2.2}" width="5.200" height="${x.water*2.2}" rx="1.500" fill="var(--water)"/>`}
   for(const d of[1,10,20,days])g+=`<text x="${X(d)}" y="104" text-anchor="middle">${d}</text>`;
   const p=make('p',[mo.length?`Mood averaged ${avg(mo,'mood').toFixed(1)} of 5 over ${mo.length} ${mo.length===1?'day':'days'}.`:'',wa.length?`Water averaged ${avg(wa,'water').toFixed(1)} glasses.`:''].filter(Boolean).join(' '));
-  const top=make('div',null,'top');top.append(make('h2','Your '+fmt(vol,{month:'long'})));const c=make('div');c.innerHTML=`<svg viewBox="0 0 340 108" aria-hidden="true"><path d="${line}" stroke="var(--tint)" stroke-width="1.400" fill="none"/>${g}${dots}</svg>`;el.replaceChildren(top,c,p);
+  const top=make('div',null,'top');top.append(make('h2','Your '+fmt(vol,{month:'long'})));const c=make('div');c.innerHTML=`<svg viewBox="0 0 340 108" aria-hidden="true"><path d="${line}" stroke="var(--tint)" stroke-width="1.400" fill="none"/>${g}${dots}</svg>`;el.replaceChildren(top,...(mo.length||wa.length?[c,p]:[]));
+  if(!mi.length&&!we.length&&!ex.length)return;
+  /* moving and weight: what was written down, with no goal and no verdict */
+  let f='',y0=0;const rnd1=n=>String(Math.round(n*10)/10),day_=y=>[1,10,20,days].map(d=>`<text x="${X(d)}" y="${y}" text-anchor="middle">${d}</text>`).join('');
+  if(mi.length){const top_=Math.max(...mi.map(x=>x.miles));f+=`<text x="0" y="13">${rnd1(top_)} mi</text><path d="M34 46H338" stroke="var(--rule)" stroke-width=".5"/>`;for(const[d,x]of Object.entries(m))if(x.miles)f+=`<rect x="${X(+d)-2.6}" y="${46-Math.max(2,x.miles/top_*36)}" width="5.200" height="${Math.max(2,x.miles/top_*36)}" rx="1.500" fill="var(--tint)"/>`;y0=54}
+  if(we.length>1){const lo=Math.min(...we.map(x=>x[1])),hi=Math.max(...we.map(x=>x[1])),Y=w=>y0+34-(hi>lo?(w-lo)/(hi-lo):.5)*24;f+=`<text x="0" y="${Y(hi)+3}">${hi} lb</text>`+(hi>lo?`<text x="0" y="${Y(lo)+3}">${lo} lb</text>`:'')+`<path d="${we.map(([d,w],i)=>(i?'L':'M')+X(d)+' '+Y(w)).join('')}" stroke="var(--water)" stroke-width="1.600" fill="none"/>`+we.map(([d,w])=>`<circle cx="${X(d)}" cy="${Y(w)}" r="3" fill="var(--water)"/>`).join('');y0+=44}
+  const h=make('div');if(y0)h.innerHTML=`<svg viewBox="0 0 340 ${y0+14}" aria-hidden="true">${f}${day_(y0+10)}</svg>`;
+  const a=we[0]?.[1],b=we.at(-1)?.[1];el.append(h,make('p',[mi.length?`${rnd1(mi.reduce((n,x)=>n+x.miles,0))} miles over ${mi.length} ${mi.length===1?'day':'days'}.`:'',ex.length?`Active on ${ex.length} ${ex.length===1?'day':'days'}.`:'',we.length>1?`Weight ${a} lb on the ${ord(we[0][0])}, ${b} lb on the ${ord(we.at(-1)[0])}.`:we.length?`Weight ${a} lb on the ${ord(we[0][0])}.`:''].filter(Boolean).join(' ')));
 }
 function home(){
   paint(vol);$('vol').textContent=monthName(vol);
@@ -766,7 +786,7 @@ learn: what today's page or the earlier pages teach you about him that will stil
 
 Use what you know about him to choose better passages, name people correctly and speak to his real life. Do not recite it back to him.
 
-A page may open with a short daily check-in: mood, glasses of water and a few brief answers. Treat it as part of what he wrote, and leave the water count alone unless he brings it up.
+A page may open with a short daily check-in: mood, glasses of water and a few brief answers. Treat it as part of what he wrote, and leave the water count, miles and exercise alone unless he brings them up. Never comment on his weight, food or body size.
 
 How to write: warm, direct and specific, to him as "you". Good days deserve gratitude and depth, not a problem to fix. Do not flatter. If the page shows him being unfair to someone or to himself, say so kindly.
 
@@ -1262,6 +1282,23 @@ document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{localStorage
 $('lnno').onclick=async()=>{localStorage.removeItem(CK);await mentor();linkUp('Disconnected. The key is gone from this device. You can also delete it in the Console')};
 $('lnknow').onclick=()=>{$('link').close();openAbout()};
 
+/* ---- Apple Health, by way of a shortcut: it copies a few lines and this reads them ---- */
+function healthLines(t){
+  const o={};for(const l of String(t).slice(0,4000).split(/\n+/)){const m=l.match(/\b(weight|miles|distance|exercise)\b\D*?([\d.,]+)\s*([a-z]*)/i);if(!m)continue;const n=parseFloat(m[2].replace(/,(?=\d{3}\b)/g,'').replace(',','.')),k=m[1].toLowerCase(),u=m[3].toLowerCase();if(!(n>0))continue;
+    if(k==='weight')o.weight=amount((u.startsWith('kg')?n*2.20462:n).toFixed(1),1500);else if(k==='exercise')o.exercise=Math.round(/^h/.test(u)?n*60:n)+' min';else o.miles=amount(u.startsWith('km')?n*.621371:u==='m'?n/1609.34:n,500)}
+  return o;
+}
+let healthPage=null;
+async function fromHealth(id){
+  healthPage=id;let t='';try{t=await navigator.clipboard.readText()}catch{}
+  const s=sides.find(s=>s.id===id),o=healthLines(t),k=Object.keys(o).filter(k=>o[k]);
+  if(!s||!k.length){$('htmsg').textContent=t.trim()?'The clipboard doesn’t hold numbers from Health yet. Run the shortcut first.':'';if(!$('health').open)$('health').showModal();return}
+  const was={...entry(s).day};if($('health').open)$('health').close();
+  edit(s,e=>{if(o.weight)e.day.weight=o.weight;if(o.miles)e.day.miles=o.miles;if(o.exercise){const x=e.day.exercise.trim().replace(/^\d+ min(, )?/,'');e.day.exercise=o.exercise+(x?', '+x:'')}});checkin(s);notes(s);
+  say('Added '+k.join(', ').replace(/, ([^,]*)$/,' and $1')+' from Health',()=>{const e=E.get(id);if(!e)return;for(const q of['weight','miles','exercise'])e.day[q]=was[q];touch(id,true);const s=sides.find(s=>s.id===id);if(s)fill(s)});
+}
+$('htyes').onclick=()=>$('health').close();$('htgo').onclick=()=>fromHealth(healthPage);
+
 /* ---- paper picker ---- */
 let lcol=null;
 function dyes(){
@@ -1387,7 +1424,8 @@ function checkin(s){
   const e=entry(s);if(!e)return;const c=s.card,d=e.day;c.classList.toggle('shut',!dayOpen);s.fold2.setAttribute('aria-expanded',dayOpen);s.fold2.setAttribute('aria-label',dayOpen?'Fold the check-in':'Open the check-in');
   c.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===d.mood));c.querySelectorAll('[data-w]').forEach(b=>{b.classList.toggle('on',+b.dataset.w<=d.water);b.setAttribute('aria-pressed',+b.dataset.w===d.water)});
   c.querySelectorAll('[data-k]').forEach(t=>{const v=d[t.dataset.k];if(t.value!==v){const f=document.activeElement===t,p=t.selectionStart;t.value=v;if(f)t.setSelectionRange(p,p)}if(dayOpen)fit(t)});
-  const n=DAY.filter(k=>d[k].trim()).length;s.sum.textContent=['Check-in',d.mood?MOOD[d.mood]:'',d.water?d.water+' of 8 water':'',n?n+(n===1?' note':' notes'):''].filter(Boolean).join(', ');
+  c.querySelectorAll('[data-n]').forEach(t=>{if(document.activeElement!==t||amount(t.value,1500)!==d[t.dataset.n]&&!t.dataset.typing)t.value=d[t.dataset.n]||''});c.querySelector('.hfill').hidden=!(window.LOCAL&&navigator.clipboard?.readText&&touchy.matches&&e.date===today());
+  const n=DAY.filter(k=>d[k].trim()).length;s.sum.textContent=['Check-in',d.mood?MOOD[d.mood]:'',d.water?d.water+' of 8 water':'',d.miles?d.miles+(d.miles===1?' mile':' miles'):'',n?n+(n===1?' note':' notes'):''].filter(Boolean).join(', ');
   /* what yesterday's page left for today */
   const y=day(e.date);y.setDate(y.getDate()-1);const k=y.getFullYear()+'-'+two(y.getMonth()+1)+'-'+two(y.getDate()),t=[...E.values()].filter(x=>x.date===k&&x.id!==e.id).map(x=>x.day.tomorrow.trim()).filter(Boolean).join('; ');s.left.textContent=t?'From yesterday: '+t:'';s.left.hidden=!t;
   snap15(c);
@@ -1430,9 +1468,10 @@ sides.forEach(s=>{
   s.ear.onclick=()=>flag(s);
   s.place.onclick=()=>where(s);
   const set=(k,v)=>{edit(s,e=>e.day[k]=v);checkin(s);notes(s)};
-  s.card.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const d=entry(s).day,m=+b.dataset.m,w=+b.dataset.w;
+  s.card.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if(b.classList.contains('hfill'))return fromHealth(s.id);const d=entry(s).day,m=+b.dataset.m,w=+b.dataset.w;
     if(m)set('mood',d.mood===m?0:m);else if(w)set('water',d.water===w?w-1:w);else{dayOpen=!dayOpen;try{localStorage.setItem('journal-checkin',dayOpen?'open':'shut')}catch{}sides.forEach(checkin)}});
-  s.card.addEventListener('input',x=>{const k=x.target.dataset.k;if(k){info(false);set(k,x.target.value)}});
+  s.card.addEventListener('input',x=>{const t=x.target,k=t.dataset.k,n=t.dataset.n;if(k){info(false);set(k,t.value)}else if(n){info(false);t.dataset.typing=1;set(n,amount(t.value,n==='weight'?1500:500));delete t.dataset.typing}});
+  s.card.addEventListener('focusout',x=>{const n=x.target.dataset.n;if(n)x.target.value=entry(s)?.day[n]||''});
   s.el.addEventListener('scroll',()=>{if(!fl&&s.el.scrollTop>8)info(false)},{passive:true});
 });
 const flag=s=>{if(s.fresh){s.fresh.ear=!s.fresh.ear;meta(s)}else edit(s,e=>e.ear=!e.ear)};
@@ -1629,7 +1668,7 @@ async function copies(){
   let d=null;try{d=await window.claude?.use?.('downloads')}catch{}
   if(!d)return;saver=d;$('copy').hidden=$('backup').hidden=$('restore').hidden=false;$('safety').hidden=!window.LOCAL;if(view==='home')home();
   $('copy').onclick=async()=>{const o=sorted();if(!o.length)return;
-    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n['+(p.v?'Video':'Photo')+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(P.size?'\n\n# Prayers\n\n'+prayList().map(p=>`- ${p.text.replace(/\s+/g,' ')} (${fmt(p.date,LONG)}${p.answered?'; answered '+fmt(p.answered,LONG)+(p.note?': '+p.note.replace(/\s+/g,' '):''):''})`).join('\n')+'\n':'')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
+    const txt=o.map(e=>`# ${fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\n${e.title?'## '+e.title+'\n\n':''}${said(e)}\n${e.day.weight?'\nWeight: '+e.day.weight+' lb\n':''}${e.foot?ftext(e.foot):''}${e.photos.map(p=>'\n['+(p.v?'Video':'Photo')+(p.cap?': '+p.cap:'')+']\n').join('')}`).join('\n\n')+(P.size?'\n\n# Prayers\n\n'+prayList().map(p=>`- ${p.text.replace(/\s+/g,' ')} (${fmt(p.date,LONG)}${p.answered?'; answered '+fmt(p.answered,LONG)+(p.note?': '+p.note.replace(/\s+/g,' '):''):''})`).join('\n')+'\n':'')+(me.notes.length?'\n\n# What Claude remembers\n\n'+me.notes.map(n=>'- '+n.text).join('\n')+'\n':'');
     try{await d.save({filename:`Journal ${today()}.md`,data:txt})}catch(x){if(x?.code!=='declined')$('sync').textContent='The copy couldn’t be saved here. Try again in a browser.'}};
 }
 for(const[id,d]of drafts()){dirty.add(id);if(!d.del)E.set(id,clean(id,d))}
