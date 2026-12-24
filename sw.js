@@ -1,5 +1,5 @@
 /* Keeps the whole app on the device. Raise VERSION with every release, or phones keep the old one. */
-const VERSION = 4;
+const VERSION = 5;
 const CACHE = 'journal-' + VERSION;
 const FILES = [
   "./",
