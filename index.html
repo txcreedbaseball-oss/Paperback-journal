@@ -468,7 +468,7 @@ wear();night.addEventListener('change',wear);new MutationObserver(wear).observe(
 <dialog id="link" class="sheet" aria-labelledby="lntitle"><div class="in">
 <header><span></span><b id="lntitle">Claude footnotes</b><button id="lnyes">Done</button></header>
 <div id="lnoff"><p class="lead">Claude can read a page and add Bible passages, practical advice and a prayer. This app needs your own Claude API key to do that.</p>
-<ol><li>Open the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a> and sign in.</li><li>Under Billing, add a little credit and leave auto-reload off, so it can’t spend more than that.</li><li>Create a key, copy it, and paste it here.</li></ol>
+<ol><li>Add a little credit on the <a href="https://platform.claude.com/spending/billing" target="_blank" rel="noopener noreferrer">Console’s Billing page</a>. Leave auto-reload off, so it can’t spend more than that.</li><li>On the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener noreferrer">API keys page</a>, tap Create key. Link it to yourself, and set Scope to one workspace, not Organization.</li><li>Copy the key and paste it here.</li></ol>
 <input id="lnkey" type="text" placeholder="Paste your API key" aria-label="Claude API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="big" id="lngo" disabled>Connect</button></div>
 <div id="lnon"><div class="seg" role="group" aria-label="Which Claude model"><button data-model="claude-haiku-5-5">Haiku, lowest cost</button><button data-model="claude-sonnet-5-6">Sonnet, more depth</button></div>
 <button class="big quiet" id="lnknow">What Claude remembers</button><button class="big quiet" id="lnno">Disconnect</button></div>
@@ -794,7 +794,7 @@ async function api(path,key,body,signal){
   let r;try{r=await fetch('https://api.anthropic.com/v1/'+path,{method:body?'POST':'GET',signal,headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true',...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})})}
   catch(x){throw{code:x?.name==='AbortError'?'cancelled':'no_signal'}}
   const j=await r.json().catch(()=>null);if(r.ok&&j)return j;const m=String(j?.error?.message||'');
-  throw{code:r.status===401||r.status===403?'bad_key':r.status===402||/credit balance|billing|spend(ing)? limit|usage limit/i.test(m)?'no_credit':r.status===429?'rate_limited':r.status===404?'no_model':r.status>=500?'busy':'upstream_error'};
+  throw{code:/not scoped to a workspace|workspace-id/i.test(m)?'scope':r.status===401||r.status===403?'bad_key':r.status===402||/credit balance|billing|spend(ing)? limit|usage limit/i.test(m)?'no_credit':r.status===429?'rate_limited':r.status===404?'no_model':r.status>=500?'busy':'upstream_error'};
 }
 const direct={json:async(prompt,o)=>{
   const k=ck();if(!k)throw{code:'bad_key'};
@@ -803,7 +803,7 @@ const direct={json:async(prompt,o)=>{
   const t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join(''),a=t.indexOf('{'),z=t.lastIndexOf('}');
   try{return JSON.parse(t.slice(a,z+1))}catch{throw{code:'empty_completion'}}
 }};
-const KEYMSG={bad_key:'Your Claude API key isn’t working. Open Claude footnotes at the bottom of Contents',no_credit:'Your Claude API credit has run out. Add more in the Console',no_signal:'Footnotes need a connection. Your page is saved',no_model:'That Claude model isn’t available to your key. Try the other one',busy:'Claude is busy right now. Try again in a minute'};
+const KEYMSG={scope:'That key covers your whole organization. Make one with Scope set to a workspace',bad_key:'Your Claude API key isn’t working. Open Claude footnotes at the bottom of Contents',no_credit:'Your Claude API credit has run out. Add more in the Console',no_signal:'Footnotes need a connection. Your page is saved',no_model:'That Claude model isn’t available to your key. Try the other one',busy:'Claude is busy right now. Try again in a minute'};
 async function mentor(){if(window.LOCAL){ask=ck()?.key?direct:null;$('hookup').hidden=false}else try{ask=await window.claude?.use?.('sample')||null}catch{}status();if(view==='book')sides.forEach(notes);if($('about').open)about()}
 /* ---- memory: a short list about the writer, and a way back to days that felt alike ---- */
 let me={notes:[],gone:[],auto:false,seen:{}},acol=null,meReady=false,learning=false,meWrite=Promise.resolve(),lastLearn=0;
@@ -1256,7 +1256,7 @@ $('lnkey').oninput=()=>$('lngo').disabled=$('lnkey').value.trim().length<20;
 $('lngo').onclick=async()=>{
   const key=$('lnkey').value.trim(),b=$('lngo');b.disabled=true;b.textContent='Checking…';$('lnmsg').textContent='';
   try{if(!/^[\x21-\x7e]+$/.test(key))throw{code:'bad_key'};await api('models/claude-haiku-5-5',key);localStorage.setItem(CK,JSON.stringify({key,model:'claude-haiku-5-5'}));await mentor();linkUp('Connected. Look for Add faith footnotes under your writing')}
-  catch(x){b.disabled=false;b.textContent='Connect';$('lnmsg').textContent={bad_key:'Claude didn’t accept that key. Copy the whole key and try again',no_signal:'Couldn’t reach Claude. Check your connection'}[x?.code]||'Couldn’t check that key. Try again in a minute'}
+  catch(x){b.disabled=false;b.textContent='Connect';$('lnmsg').textContent={scope:KEYMSG.scope,bad_key:'Claude didn’t accept that key. Copy the whole key and try again',no_signal:'Couldn’t reach Claude. Check your connection'}[x?.code]||'Couldn’t check that key. Try again in a minute'}
 };
 document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{localStorage.setItem(CK,JSON.stringify({...ck(),model:b.dataset.model}));linkUp()});
 $('lnno').onclick=async()=>{localStorage.removeItem(CK);await mentor();linkUp('Disconnected. The key is gone from this device. You can also delete it in the Console')};
