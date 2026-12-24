@@ -14,7 +14,10 @@ Everything you write stays on your device. Nothing is sent anywhere, and no jour
 - Photos and videos with captions, added from a button on every page, and a photo cover for any month
 - Places on pages, and a map of all of them
 - The whole Bible, to read offline
-- Back up everything to one file and restore it on another device
+- A prayer list, with answered prayers kept alongside
+- A page from a year, a month or a week ago on the cover
+- A passcode lock, with Face ID where the device offers it. It hides the app; it does not encrypt the pages
+- Back up everything to one file and restore it on another device, with a reminder after a week
 - Light, dark or match-device paper colors
 
 The same page also runs as a Claude artifact. There it syncs through Claude and adds faith footnotes, and an editable list of what Claude remembers about you.
