@@ -15,6 +15,7 @@ Everything you write stays on your device. Nothing is sent anywhere, and no jour
 - Places on pages, and a map of all of them
 - The whole Bible, to read offline
 - Optional faith footnotes from Claude, with your own API key. The key stays on your device and goes only to Anthropic
+- Weight, miles and exercise in the daily check-in, charted by month. On an iPhone, a shortcut can fill them from Apple Health
 - A prayer list, with answered prayers kept alongside
 - A page from a year, a month or a week ago on the cover
 - A passcode lock, with Face ID where the device offers it. It hides the app; it does not encrypt the pages
